@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   User,
@@ -13,10 +13,36 @@ import {
   Check,
   Link2,
   Download,
+  Search,
 } from 'lucide-react';
-import { ASSETS } from '../data/siteData';
 import { ICON_STROKE, FacebookIcon, InstagramIcon, LinkedinIcon } from './Icons';
 import { useLiveReadingProgress } from './MotionPrimitives';
+
+interface CountryOption {
+  code: string;
+  name: string;
+  dial: string;
+  flag: string;
+}
+
+const COUNTRY_OPTIONS: CountryOption[] = [
+  { code: 'US', name: 'United States', dial: '+1', flag: '🇺🇸' },
+  { code: 'NG', name: 'Nigeria', dial: '+234', flag: '🇳🇬' },
+  { code: 'GB', name: 'United Kingdom', dial: '+44', flag: '🇬🇧' },
+  { code: 'CA', name: 'Canada', dial: '+1', flag: '🇨🇦' },
+  { code: 'GH', name: 'Ghana', dial: '+233', flag: '🇬🇭' },
+  { code: 'ZA', name: 'South Africa', dial: '+27', flag: '🇿🇦' },
+  { code: 'KE', name: 'Kenya', dial: '+254', flag: '🇰🇪' },
+  { code: 'AE', name: 'United Arab Emirates', dial: '+971', flag: '🇦🇪' },
+  { code: 'CM', name: 'Cameroon', dial: '+237', flag: '🇨🇲' },
+  { code: 'FR', name: 'France', dial: '+33', flag: '🇫🇷' },
+  { code: 'DE', name: 'Germany', dial: '+49', flag: '🇩🇪' },
+  { code: 'AU', name: 'Australia', dial: '+61', flag: '🇦🇺' },
+  { code: 'NL', name: 'Netherlands', dial: '+31', flag: '🇳🇱' },
+  { code: 'IE', name: 'Ireland', dial: '+353', flag: '🇮🇪' },
+  { code: 'CH', name: 'Switzerland', dial: '+41', flag: '🇨🇭' },
+  { code: 'SG', name: 'Singapore', dial: '+65', flag: '🇸🇬' },
+];
 
 interface ProjectInquiryFormProps {
   showLocationSelect?: boolean;
@@ -30,6 +56,9 @@ export const ProjectInquiryForm: React.FC<ProjectInquiryFormProps> = ({
   onNotify,
 }) => {
   const [name, setName] = useState('');
+  const [country, setCountry] = useState<CountryOption>(COUNTRY_OPTIONS[0]);
+  const [countryOpen, setCountryOpen] = useState(false);
+  const [countrySearch, setCountrySearch] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [budget, setBudget] = useState('');
@@ -37,6 +66,35 @@ export const ProjectInquiryForm: React.FC<ProjectInquiryFormProps> = ({
   const [service, setService] = useState('');
   const [message, setMessage] = useState('');
   const [agreed, setAgreed] = useState(false);
+  const countryRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!countryOpen) return;
+    const handleOutside = (e: MouseEvent) => {
+      if (countryRef.current && !countryRef.current.contains(e.target as Node)) {
+        setCountryOpen(false);
+      }
+    };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setCountryOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, [countryOpen]);
+
+  const filteredCountries = COUNTRY_OPTIONS.filter((c) => {
+    const q = countrySearch.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      c.name.toLowerCase().includes(q) ||
+      c.dial.includes(q) ||
+      c.code.toLowerCase().includes(q)
+    );
+  });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -77,91 +135,82 @@ export const ProjectInquiryForm: React.FC<ProjectInquiryFormProps> = ({
         </label>
 
         <div className="inquiry-phone-group">
-          <div className="inquiry-flag-box" aria-label="Country code">
-            <span className="inquiry-flag-circle" aria-hidden="true">
-              <span className="inquiry-flag-left">
-                <img className="svg-fit" src={ASSETS.countryFlagLeft} alt="" />
+          <div className="inquiry-country-wrap" ref={countryRef}>
+            <button
+              type="button"
+              className={`inquiry-flag-box inquiry-flag-btn ${
+                countryOpen ? 'inquiry-flag-btn--open' : ''
+              }`}
+              aria-label={`Country code: ${country.name} (${country.dial})`}
+              aria-haspopup="listbox"
+              aria-expanded={countryOpen}
+              onClick={() => {
+                setCountryOpen((prev) => !prev);
+                setCountrySearch('');
+              }}
+            >
+              <span className="inquiry-flag-emoji" aria-hidden="true">
+                {country.flag}
               </span>
-              <span className="inquiry-flag-mid">
-                <img className="svg-fit" src={ASSETS.countryFlagMid} alt="" />
-              </span>
-              <span className="inquiry-flag-right">
-                <img className="svg-fit" src={ASSETS.countryFlagRight} alt="" />
-              </span>
-              <span
-                style={{
-                  position: 'absolute',
-                  inset: '36.67% 45.77% 48.59% 45.77%',
-                }}
-              >
-                <img className="svg-fit" src={ASSETS.countryStar0} alt="" />
-              </span>
-              <span
-                style={{
-                  position: 'absolute',
-                  inset: '39.93% 40.37% 44.69% 47.7%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
-                <img
-                  className="svg-fit"
-                  style={{ transform: 'rotate(77.78deg)' }}
-                  src={ASSETS.countryStar1}
-                  alt=""
-                />
-              </span>
-              <span
-                style={{
-                  position: 'absolute',
-                  inset: '45.16% 41.31% 35.41% 45.89%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
-                <img
-                  className="svg-fit"
-                  style={{ transform: 'rotate(132.54deg)' }}
-                  src={ASSETS.countryStar2}
-                  alt=""
-                />
-              </span>
-              <span
-                style={{
-                  position: 'absolute',
-                  inset: '45.16% 45.89% 35.41% 41.31%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
-                <img
-                  className="svg-fit"
-                  style={{ transform: 'rotate(-132.54deg)' }}
-                  src={ASSETS.countryStar3}
-                  alt=""
-                />
-              </span>
-              <span
-                style={{
-                  position: 'absolute',
-                  inset: '39.93% 47.7% 44.69% 40.37%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
-                <img
-                  className="svg-fit"
-                  style={{ transform: 'rotate(-77.78deg)' }}
-                  src={ASSETS.countryStar4}
-                  alt=""
-                />
-              </span>
-            </span>
-            <ChevronDown size={16} strokeWidth={ICON_STROKE} className="inquiry-field__icon" aria-hidden="true" />
+              <span className="inquiry-flag-dial">{country.dial}</span>
+              <ChevronDown
+                size={15}
+                strokeWidth={ICON_STROKE}
+                className={`inquiry-field__icon inquiry-flag-chev ${
+                  countryOpen ? 'inquiry-flag-chev--open' : ''
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+
+            {countryOpen && (
+              <div className="inquiry-country-menu" role="listbox" aria-label="Select country code">
+                <div className="inquiry-country-search">
+                  <Search size={14} strokeWidth={ICON_STROKE} className="inquiry-field__icon" aria-hidden="true" />
+                  <input
+                    type="text"
+                    className="inquiry-country-search-input"
+                    placeholder="Search country or code..."
+                    value={countrySearch}
+                    onChange={(e) => setCountrySearch(e.target.value)}
+                    autoFocus
+                  />
+                </div>
+                <div className="inquiry-country-list">
+                  {filteredCountries.length === 0 ? (
+                    <p className="inquiry-country-empty">No matching country</p>
+                  ) : (
+                    filteredCountries.map((item) => {
+                      const isSelected = item.code === country.code;
+                      return (
+                        <button
+                          key={item.code}
+                          type="button"
+                          role="option"
+                          aria-selected={isSelected}
+                          className={`inquiry-country-item ${
+                            isSelected ? 'inquiry-country-item--active' : ''
+                          }`}
+                          onClick={() => {
+                            setCountry(item);
+                            setCountryOpen(false);
+                          }}
+                        >
+                          <span className="inquiry-flag-emoji" aria-hidden="true">
+                            {item.flag}
+                          </span>
+                          <span className="inquiry-country-name">{item.name}</span>
+                          <span className="inquiry-country-dial">{item.dial}</span>
+                          {isSelected && (
+                            <Check size={14} strokeWidth={2.2} className="inquiry-country-check" aria-hidden="true" />
+                          )}
+                        </button>
+                      );
+                    })
+                  )}
+                </div>
+              </div>
+            )}
           </div>
 
           <label className="inquiry-field">
