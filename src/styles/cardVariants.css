@@ -1,0 +1,463 @@
+/* ==================== ARCHITECTURAL LEDGER CARD DESIGN SYSTEM (PURE #FFFFFF · SHADOWLESS) ==================== */
+
+.card-accent-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.card-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: #f1f4f8;
+  border: 1px solid #e1e6ef;
+  font-family: var(--font-sans);
+  font-size: 0.71875rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+.card-inline-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-secondary);
+  border: 1px solid var(--color-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  white-space: nowrap;
+  transition:
+    background-color 0.25s var(--ease-glass),
+    border-color 0.25s var(--ease-glass),
+    transform 0.25s var(--ease-glass);
+}
+
+.card-inline-cta span:last-child {
+  display: inline-block;
+  transition: transform 0.25s var(--ease-glass);
+}
+
+/* 1. Core Architectural Ledger Shell (Property, Service, Blog, Team) */
+.property-card,
+.section-island-wrap .property-card,
+.service-card,
+.blog-card,
+.section-island-wrap .blog-card,
+.team-card {
+  background: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid var(--stroke-2);
+  box-shadow: none;
+  border-radius: 22px;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition:
+    border-color 0.3s var(--ease-glass),
+    transform 0.32s var(--ease-glass);
+}
+
+.property-card:hover,
+.section-island-wrap .property-card:hover,
+.service-card:hover,
+.blog-card:hover,
+.section-island-wrap .blog-card:hover,
+.team-card:hover {
+  border-color: var(--stroke-2);
+  transform: translateY(-3px);
+  box-shadow: none;
+}
+
+/* Flush Edge-to-Edge Top Media */
+.property-card__img-wrap,
+.service-card__img-wrap,
+.blog-card__img-wrap,
+.team-card__img-wrap {
+  width: 100%;
+  height: 244px;
+  border-radius: 0;
+  border-bottom: 1px solid var(--stroke-4);
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.team-card__img-wrap {
+  height: 304px;
+}
+
+.team-card__img {
+  object-position: center 16%;
+}
+
+/* Clean Top-Right Reel Pill on Property Media; Category Moved to Spec Bar */
+.property-card__badge {
+  display: none;
+}
+
+.property-card__reel-pill {
+  top: 12px;
+  right: 12px;
+  bottom: auto;
+}
+
+/* Ledger Body Container */
+.property-card__body,
+.service-card__body,
+.blog-card__details,
+.team-card__body {
+  padding: 0;
+  gap: 0;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top Micro-Caps Architectural Spec Strip */
+.property-card__kicker-row,
+.service-card__kicker-row,
+.blog-card__kicker-row,
+.team-card__kicker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 22px;
+  background: #fafbfc;
+  border-bottom: 1px solid var(--stroke-4);
+}
+
+.property-card__kicker,
+.service-card__kicker,
+.blog-card__kicker,
+.team-card__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-sans);
+  font-size: 0.71875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-gray-6);
+  min-width: 0;
+}
+
+/* Card Main Narrative Block */
+.property-card__head-row,
+.service-card__head-row,
+.blog-card__head-row,
+.team-card__head-row {
+  padding: 20px 22px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100%;
+}
+
+.team-card__head-row {
+  padding: 20px 22px 10px;
+  flex: 0 0 auto;
+}
+
+.team-card__bio {
+  padding: 0 22px 22px;
+}
+
+.property-card__title a,
+.service-card__title a,
+.blog-card__title a {
+  color: inherit;
+  transition: color 0.2s ease;
+}
+
+.property-card:hover .property-card__title a,
+.service-card:hover .service-card__title a,
+.blog-card:hover .blog-card__title a {
+  color: var(--color-secondary);
+}
+
+.blog-card__excerpt {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: 1.58;
+  color: var(--color-gray-6);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Bottom Architectural Ledger Footer */
+.property-card__footer,
+.service-card__footer,
+.blog-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin-top: auto;
+  padding: 13px 22px;
+  border-top: 1px solid var(--stroke-4);
+  background: #ffffff;
+}
+
+.property-card:hover .card-inline-cta,
+.service-card:hover .card-inline-cta,
+.blog-card:hover .card-inline-cta,
+.services-sub-card:hover .card-inline-cta {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.property-card:hover .card-inline-cta span:last-child,
+.service-card:hover .card-inline-cta span:last-child,
+.blog-card:hover .card-inline-cta span:last-child,
+.services-sub-card:hover .card-inline-cta span:last-child {
+  transform: translate(2px, -2px);
+}
+
+/* 2. Services Page Horizontal 2-Column Architectural Ledger Split */
+.services-sub-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  padding: 0;
+  gap: 0;
+  background: #ffffff;
+  border: 1px solid var(--stroke-2);
+  box-shadow: none;
+  border-radius: 22px;
+  overflow: hidden;
+  transition:
+    border-color 0.3s var(--ease-glass),
+    transform 0.32s var(--ease-glass);
+}
+
+.services-sub-card:hover {
+  border-color: var(--stroke-2);
+  transform: translateY(-3px);
+  box-shadow: none;
+}
+
+.services-sub-card__col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid var(--stroke-4);
+  min-width: 0;
+}
+
+.services-sub-card__spec {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 26px;
+  background: #fafbfc;
+  border-bottom: 1px solid var(--stroke-4);
+}
+
+.services-sub-card__head {
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1;
+}
+
+.services-sub-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 26px;
+  border-top: 1px solid var(--stroke-4);
+  background: #ffffff;
+}
+
+.services-sub-block__img {
+  height: 100%;
+  min-height: 280px;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+}
+
+.services-sub-block__img img {
+  transition: transform 0.55s var(--ease-glass);
+}
+
+.services-sub-card:hover .services-sub-block__img img {
+  transform: scale(1.04);
+}
+
+/* 3. Secondary Ledger Cards (Testimonials, Core Values, Achievements, Contact) */
+.testimonial-card {
+  background: #ffffff;
+  border: 1px solid var(--stroke-2);
+  box-shadow: none;
+  border-radius: 22px;
+  padding: 0;
+  gap: 0;
+  flex-direction: column;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.testimonial-card:hover {
+  border-color: var(--stroke-2);
+  transform: translateY(-3px);
+}
+
+.testimonial-card__top {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 24px;
+  flex: 1;
+}
+
+.testimonial-card__photo {
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  border: 1px solid var(--stroke-2);
+}
+
+.testimonial-card__ledger-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 24px;
+  background: #fafbfc;
+  border-top: 1px solid var(--stroke-4);
+}
+
+.testimonial-card__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-secondary);
+}
+
+.testimonial-card__role {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-gray-6);
+}
+
+.value-bento-card {
+  background: #ffffff;
+  border: 1px solid var(--stroke-2);
+  box-shadow: none;
+  border-radius: 20px;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+
+.value-bento-card:hover {
+  border-color: var(--stroke-2);
+  transform: translateY(-3px);
+}
+
+.value-bento-card__spec {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 22px;
+  background: #fafbfc;
+  border-bottom: 1px solid var(--stroke-4);
+}
+
+.value-bento-card__body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-card {
+  background: #ffffff;
+  border: 1px solid var(--stroke-2);
+  box-shadow: none;
+  border-radius: 20px;
+}
+
+.stat-card:hover {
+  border-color: var(--stroke-2);
+}
+
+.contact-bento-card.glass {
+  background: #ffffff;
+  border: 1px solid var(--stroke-2);
+  box-shadow: none;
+  border-radius: 22px;
+}
+
+@media (max-width: 900px) {
+  .services-sub-card {
+    grid-template-columns: 1fr;
+  }
+
+  .services-sub-card__col {
+    border-right: none;
+    border-bottom: 1px solid var(--stroke-4);
+  }
+
+  .services-sub-block__img {
+    height: 250px;
+    min-height: 250px;
+  }
+}
+
+@media (max-width: 640px) {
+  .testimonial-card__top {
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+  }
+
+  .property-card__kicker-row,
+  .service-card__kicker-row,
+  .blog-card__kicker-row,
+  .team-card__kicker-row,
+  .property-card__head-row,
+  .service-card__head-row,
+  .blog-card__head-row,
+  .property-card__footer,
+  .service-card__footer,
+  .blog-card__footer {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}

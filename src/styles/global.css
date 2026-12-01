@@ -1,0 +1,922 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+  background-color: var(--color-bg);
+  color: var(--color-secondary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-optical-sizing: auto;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-bg);
+  color: var(--color-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6, p, ul, ol, figure, dl, dd {
+  margin: 0;
+}
+
+h1, h2, h3, h4 {
+  text-wrap: balance;
+}
+
+p, li {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+/* ==================== E-EMBASSY LIQUID GLASS ENGINE (SHADOWLESS EDITION) ==================== */
+.glass {
+  isolation: isolate;
+  position: relative;
+  background: linear-gradient(
+    158deg,
+    rgba(249, 250, 252, 0.94) 0%,
+    rgba(244, 246, 250, 0.82) 48%,
+    rgba(249, 250, 252, 0.92) 100%
+  );
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--stroke-1);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+}
+
+.glass::after {
+  content: '';
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0.16) 32%,
+    transparent 72%
+  );
+  position: absolute;
+  inset: 0;
+}
+
+.section-island-wrap .glass {
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.glass-dark {
+  isolation: isolate;
+  position: relative;
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  background: linear-gradient(158deg, rgba(14, 16, 20, 0.56) 0%, rgba(14, 16, 20, 0.36) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.22),
+    inset 0 0 28px rgba(255, 255, 255, 0.06);
+}
+
+.glass-frost-dark {
+  isolation: isolate;
+  position: relative;
+  -webkit-backdrop-filter: blur(40px) saturate(150%);
+  backdrop-filter: blur(40px) saturate(150%);
+  background: linear-gradient(
+    158deg,
+    rgba(12, 15, 20, 0.66) 0%,
+    rgba(12, 15, 20, 0.48) 46%,
+    rgba(12, 15, 20, 0.6) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    inset 0 0 32px rgba(255, 255, 255, 0.05);
+}
+
+.glass-frost-dark::after {
+  content: '';
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.05) 26%,
+    transparent 62%
+  );
+  position: absolute;
+  inset: 0;
+}
+
+.glass-primary {
+  isolation: isolate;
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    var(--brand-400) 0%,
+    var(--brand-600) 52%,
+    var(--brand-700) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 214, 188, 0.85),
+    inset 0 -2px 5px rgba(84, 18, 0, 0.42),
+    inset 0 0 18px rgba(255, 255, 255, 0.14);
+}
+
+.glass-ink {
+  isolation: isolate;
+  position: relative;
+  background: linear-gradient(180deg, #2a2e34 0%, #121519 55%, #08090b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.5);
+}
+
+/* E-Embassy 3D Specular Sheen Sweep & Tactile Lift */
+.glass-3d {
+  transition:
+    transform 0.4s var(--ease-glass),
+    box-shadow 0.4s var(--ease-glass),
+    filter 0.4s var(--ease-glass);
+  will-change: transform;
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+.glass-3d::before {
+  content: '';
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.12) 46%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0.12) 54%,
+    transparent 62%
+  );
+  position: absolute;
+  inset: -1px;
+  transform: translateX(-130%);
+}
+
+.glass-3d:hover::before,
+.glass-3d:focus-visible::before {
+  opacity: 1;
+  transition: transform 0.85s var(--ease-glass), opacity 0.12s linear;
+  transform: translateX(130%);
+}
+
+.glass-3d:hover {
+  filter: brightness(1.04);
+  transform: translateY(-3px);
+}
+
+.glass-3d:active {
+  transition-duration: 80ms;
+  transform: translateY(1px);
+}
+
+.glass-3d > * {
+  position: relative;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-3d::before {
+    display: none;
+  }
+
+  .glass-3d:hover {
+    transform: none;
+  }
+}
+
+/* ==================== PAGE SHELL, AMBIENT LIGHT & LIQUID GLASS ISLANDS ==================== */
+.page-shell {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  overflow-x: clip;
+  display: flex;
+  flex-direction: column;
+}
+
+.ambient-glass-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ambient-glass-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.55;
+}
+
+.ambient-glass-orb--warm {
+  top: 22%;
+  right: -120px;
+  width: 560px;
+  height: 560px;
+  background: radial-gradient(circle, rgba(255, 138, 76, 0.2) 0%, rgba(255, 138, 76, 0) 72%);
+}
+
+.ambient-glass-orb--cool {
+  top: 52%;
+  left: -140px;
+  width: 620px;
+  height: 620px;
+  background: radial-gradient(circle, rgba(148, 178, 218, 0.24) 0%, rgba(148, 178, 218, 0) 72%);
+}
+
+.ambient-glass-orb--bottom {
+  bottom: 8%;
+  right: 18%;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(255, 162, 112, 0.15) 0%, rgba(255, 162, 112, 0) 72%);
+}
+
+.page-shell main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+
+.main-container,
+.container-1440 {
+  width: 100%;
+  max-width: var(--max-page-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--page-px);
+  padding-right: var(--page-px);
+  position: relative;
+}
+
+.section-island-wrap {
+  width: calc(100% - (var(--island-gutter) * 2));
+  max-width: var(--island-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: var(--radius-island);
+  background-color: var(--color-surface-island);
+  border: 1px solid var(--stroke-1);
+  box-shadow: inset 0 1px 0 #ffffff;
+  padding-top: var(--section-py);
+  padding-bottom: var(--section-py);
+  position: relative;
+  overflow: hidden;
+}
+
+.section-island-wrap--tinted {
+  background-color: var(--color-primary-50);
+  background-image: radial-gradient(rgba(20, 22, 25, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.section-island-wrap--white {
+  background-color: var(--color-surface-card);
+  border: 1px solid var(--stroke-1);
+}
+
+.svg-fit {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.svg-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ==================== E-EMBASSY EYEBROW BADGES ==================== */
+.eyebrow-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  background-color: #f8f9fb;
+  border: 1px solid var(--stroke-1);
+  box-shadow: inset 0 1px 0 #ffffff;
+  color: var(--color-secondary);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: var(--text-xs);
+  line-height: 1;
+  letter-spacing: var(--tracking-ui);
+  white-space: nowrap;
+  width: fit-content;
+}
+
+.eyebrow-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.eyebrow-badge--glass-dark {
+  isolation: isolate;
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  background: linear-gradient(158deg, rgba(14, 16, 20, 0.56) 0%, rgba(14, 16, 20, 0.36) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  color: #ffffff;
+}
+
+.eyebrow-badge--glass-dark::before {
+  background-color: var(--brand-400);
+  box-shadow: 0 0 8px rgba(255, 122, 51, 0.8);
+}
+
+.eyebrow-badge--on-dark {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.eyebrow-badge--on-dark::before {
+  background-color: var(--brand-400);
+}
+
+/* ==================== E-EMBASSY 3D LIQUID GLASS BUTTON SYSTEM ==================== */
+/* Primary 3D Glass CTA (.glass-primary + .glass-3d) */
+.btn-orange,
+.inquiry-send-btn {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 28px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    180deg,
+    var(--brand-400) 0%,
+    var(--brand-600) 52%,
+    var(--brand-700) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 214, 188, 0.85),
+    inset 0 -2px 5px rgba(84, 18, 0, 0.42),
+    inset 0 0 18px rgba(255, 255, 255, 0.14);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: var(--text-base);
+  line-height: 1;
+  letter-spacing: var(--tracking-ui);
+  color: #ffffff;
+  white-space: nowrap;
+  transform: translateZ(0);
+  will-change: transform;
+  transition:
+    transform 0.4s var(--ease-glass),
+    box-shadow 0.4s var(--ease-glass),
+    filter 0.4s var(--ease-glass);
+}
+
+.btn-orange::before,
+.inquiry-send-btn::before {
+  content: '';
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.14) 46%,
+    rgba(255, 255, 255, 0.58) 50%,
+    rgba(255, 255, 255, 0.14) 54%,
+    transparent 62%
+  );
+  position: absolute;
+  inset: -1px;
+  transform: translateX(-130%);
+}
+
+.btn-orange:hover::before,
+.btn-orange:focus-visible::before,
+.inquiry-send-btn:hover::before,
+.inquiry-send-btn:focus-visible::before {
+  opacity: 1;
+  transition: transform 0.85s var(--ease-glass), opacity 0.12s linear;
+  transform: translateX(130%);
+}
+
+.btn-orange:hover,
+.inquiry-send-btn:hover {
+  filter: brightness(1.05);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 204, 0.92),
+    inset 0 -2px 5px rgba(84, 18, 0, 0.42),
+    inset 0 0 22px rgba(255, 255, 255, 0.2);
+}
+
+.btn-orange:active,
+.inquiry-send-btn:active {
+  transition-duration: 80ms;
+  transform: translateY(1px);
+}
+
+.btn-orange > *,
+.inquiry-send-btn > * {
+  position: relative;
+  z-index: 2;
+}
+
+.btn-orange--sm,
+.btn-md-primary,
+.btn-orange--bold-16,
+.btn-orange--med-16 {
+  height: 44px;
+  padding: 0 20px;
+  font-size: var(--text-sm);
+}
+
+.btn-orange--med-20 {
+  height: 48px;
+  padding: 0 24px;
+  font-size: var(--text-base);
+}
+
+/* E-Embassy Secondary Smoked Glass Hero Button (.glass-dark + .glass-3d) */
+.btn-glass-dark,
+.btn-secondary-light {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 28px;
+  border-radius: var(--radius-pill);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  background: linear-gradient(158deg, rgba(14, 16, 20, 0.56) 0%, rgba(14, 16, 20, 0.36) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.22),
+    inset 0 0 24px rgba(255, 255, 255, 0.06);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: var(--text-base);
+  line-height: 1;
+  color: #ffffff;
+  white-space: nowrap;
+  transform: translateZ(0);
+  transition:
+    transform 0.4s var(--ease-glass),
+    box-shadow 0.4s var(--ease-glass),
+    filter 0.4s var(--ease-glass),
+    background 0.3s ease;
+}
+
+.btn-glass-dark::before,
+.btn-secondary-light::before {
+  content: '';
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.12) 46%,
+    rgba(255, 255, 255, 0.5) 50%,
+    rgba(255, 255, 255, 0.12) 54%,
+    transparent 62%
+  );
+  position: absolute;
+  inset: -1px;
+  transform: translateX(-130%);
+}
+
+.btn-glass-dark:hover::before,
+.btn-secondary-light:hover::before {
+  opacity: 1;
+  transition: transform 0.85s var(--ease-glass), opacity 0.12s linear;
+  transform: translateX(130%);
+}
+
+.btn-glass-dark:hover,
+.btn-secondary-light:hover {
+  filter: brightness(1.08);
+  transform: translateY(-3px);
+}
+
+.btn-glass-dark:active,
+.btn-secondary-light:active {
+  transition-duration: 80ms;
+  transform: translateY(1px);
+}
+
+.btn-glass-dark > *,
+.btn-secondary-light > * {
+  position: relative;
+  z-index: 2;
+}
+
+.btn-glass-dark--sm {
+  height: 40px;
+  padding: 0 18px;
+  font-size: var(--text-xs);
+}
+
+/* E-Embassy Navbar White 3D Pill Button (.glass-3d bg-white text-ink-950) */
+.btn-glass-white {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  background-color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: inset 0 1px 0 #ffffff;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: var(--text-sm);
+  line-height: 1;
+  color: var(--color-ink-950);
+  white-space: nowrap;
+  transform: translateZ(0);
+  transition:
+    transform 0.4s var(--ease-glass),
+    box-shadow 0.4s var(--ease-glass),
+    filter 0.4s var(--ease-glass);
+}
+
+.btn-glass-white::before {
+  content: '';
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgba(255, 82, 0, 0.08) 46%,
+    rgba(255, 82, 0, 0.22) 50%,
+    rgba(255, 82, 0, 0.08) 54%,
+    transparent 62%
+  );
+  position: absolute;
+  inset: -1px;
+  transform: translateX(-130%);
+}
+
+.btn-glass-white:hover::before {
+  opacity: 1;
+  transition: transform 0.85s var(--ease-glass), opacity 0.12s linear;
+  transform: translateX(130%);
+}
+
+.btn-glass-white:hover {
+  transform: translateY(-3px);
+}
+
+.btn-glass-white > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* E-Embassy Light Surface / Outline Pill Buttons (.btn-white-pill, .btn-surface, .btn-back) */
+.btn-white-pill,
+.btn-surface {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: var(--radius-pill);
+  background: #f8f9fb;
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--stroke-1);
+  box-shadow: inset 0 1px 0 #ffffff;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: var(--text-sm);
+  line-height: 1;
+  color: var(--color-secondary);
+  white-space: nowrap;
+  transform: translateZ(0);
+  transition:
+    transform 0.4s var(--ease-glass),
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.btn-white-pill:hover,
+.btn-surface:hover {
+  border-color: var(--stroke-3);
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+
+.btn-white-pill:active,
+.btn-surface:active {
+  transition-duration: 80ms;
+  transform: translateY(1px);
+}
+
+.btn-dark-inset,
+.btn-ink-on-accent {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, #2a2e34 0%, #121519 55%, #08090b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.5);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: var(--text-sm);
+  line-height: 1;
+  color: #ffffff;
+  white-space: nowrap;
+  transition: transform 0.4s var(--ease-glass), filter 0.3s ease;
+}
+
+.btn-dark-inset:hover,
+.btn-ink-on-accent:hover {
+  filter: brightness(1.12);
+  transform: translateY(-3px);
+}
+
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--stroke-2);
+  box-shadow: none;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: var(--text-sm);
+  line-height: 1;
+  color: var(--color-gray-6);
+  white-space: nowrap;
+  transition: all 0.3s var(--ease-glass);
+}
+
+.btn-back:hover {
+  border-color: var(--stroke-3);
+  background-color: #ffffff;
+  color: var(--color-secondary);
+  transform: translateY(-2px);
+}
+
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary-50);
+  border: 1px solid var(--color-primary-100);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: var(--text-xs);
+  line-height: 1.35;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+.underline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  color: var(--color-secondary);
+  text-decoration: underline;
+  text-decoration-color: var(--stroke-3);
+  text-underline-offset: 5px;
+  white-space: nowrap;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.underline-link:hover {
+  color: var(--color-accent);
+  text-decoration-color: var(--color-accent);
+}
+
+/* Pagination bar (01/03 + glass pill prev/next) */
+.slider-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-top: 8px;
+}
+
+.slider-counter {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  line-height: var(--leading-ui);
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-secondary);
+}
+
+.slider-counter span {
+  font-weight: 400;
+  color: var(--color-gray-7);
+}
+
+.slider-counter--on-dark {
+  color: #ffffff;
+}
+
+.slider-counter--on-dark span {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.slider-arrows {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.slider-arrow-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--stroke-1);
+  background: #f8f9fb;
+  box-shadow: inset 0 1px 0 #ffffff;
+  transition: all 0.32s var(--ease-glass);
+}
+
+.slider-arrow-btn--active {
+  background: #ffffff;
+  border-color: var(--stroke-3);
+}
+
+.slider-arrow-btn:hover {
+  background: #ffffff;
+  border-color: var(--color-secondary);
+  transform: translateY(-2px);
+  box-shadow: none;
+}
+
+.slider-arrow-btn--glass-dark {
+  background: linear-gradient(158deg, rgba(14, 16, 20, 0.56) 0%, rgba(14, 16, 20, 0.36) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.slider-arrow-btn--glass-dark:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.42);
+  color: #ffffff;
+}
+
+.slider-arrow-icon {
+  width: 20px;
+  height: 20px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slider-arrow-icon--prev {
+  transform: rotate(180deg);
+}
+
+/* Liquid Glass Toast Notification */
+.toast-banner {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 200;
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  backdrop-filter: blur(28px) saturate(160%);
+  background: linear-gradient(158deg, rgba(14, 16, 20, 0.88) 0%, rgba(14, 16, 20, 0.74) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  border-radius: var(--radius-pill);
+  padding: 12px 22px;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: var(--text-sm);
+  line-height: var(--leading-ui);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .home-hero__actions .btn-glass-dark,
+  .home-hero__actions .btn-secondary-light,
+  .home-hero__actions .btn-orange {
+    flex: 1;
+    height: 48px;
+    font-size: var(--text-sm);
+    padding: 0 18px;
+  }
+}
