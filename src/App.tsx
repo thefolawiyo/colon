@@ -10,6 +10,7 @@ import { BlogDetailsPage } from './pages/BlogDetailsPage';
 import { ContactPage } from './pages/ContactPage';
 import { PrivacyPolicyPage, NotFoundPage } from './pages/LegalAndNotFoundPages';
 import { ScrollProgressBar, usePageMotionEngine } from './components/MotionPrimitives';
+import { CookieConsentBanner } from './components/CookieConsentBanner';
 
 const ScrollManager: React.FC = () => {
   const { pathname, hash } = useLocation();
@@ -61,6 +62,8 @@ export const App: React.FC = () => {
         <Route path="/404" element={<NotFoundPage onNotify={notify} />} />
         <Route path="*" element={<NotFoundPage onNotify={notify} />} />
       </Routes>
+
+      <CookieConsentBanner onNotify={notify} />
 
       {toast && (
         <div className="toast-banner" role="status" aria-live="polite">
