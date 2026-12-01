@@ -115,9 +115,9 @@ const HOME_BLOG_SLIDES: BlogPostItem[][] = [
     {
       id: 'hb-1',
       slug: '5-ways-to-increase-your-homes-value',
-      tag: 'Home Improvement',
+      tag: 'Value Strategy',
       filterCategory: 'Renovation',
-      title: "5 Ways to Increase Your Home's Value",
+      title: 'Five Architectural Upgrades That Compound Equity',
       excerpt: '',
       date: 'Mar 22, 2026',
       image: ASSETS.blogHomeValue,
@@ -125,9 +125,9 @@ const HOME_BLOG_SLIDES: BlogPostItem[][] = [
     {
       id: 'hb-2',
       slug: 'how-to-plan-your-dream-home',
-      tag: 'Planning',
+      tag: 'Commissioning',
       filterCategory: 'Home Design',
-      title: 'How to Plan Your Dream Home',
+      title: 'Commissioning a Custom Estate: From Site to Keys',
       excerpt: '',
       date: 'Jan 15, 2026',
       image: ASSETS.blogDreamPlan,
@@ -139,7 +139,7 @@ const HOME_BLOG_SLIDES: BlogPostItem[][] = [
       slug: 'benefits-of-energy-efficient-homes',
       tag: 'Green Building',
       filterCategory: 'Sustainability',
-      title: 'The Benefits of Sustainable Building Practices',
+      title: 'Mass Timber & Passive Solar: Low-Carbon Playbook',
       excerpt: '',
       date: 'Feb 20, 2026',
       image: ASSETS.blogSustainableTimber,
@@ -148,8 +148,8 @@ const HOME_BLOG_SLIDES: BlogPostItem[][] = [
       id: 'hb-4',
       slug: 'benefits-of-energy-efficient-homes',
       tag: 'Net-Zero Living',
-      filterCategory: 'Home Design',
-      title: 'Benefits of Energy-Efficient Homes',
+      filterCategory: 'Sustainability',
+      title: 'The Economics of Net-Zero Residential Envelopes',
       excerpt: '',
       date: 'Apr 18, 2026',
       image: ASSETS.blogEnergySolar,
@@ -159,9 +159,9 @@ const HOME_BLOG_SLIDES: BlogPostItem[][] = [
     {
       id: 'hb-5',
       slug: 'the-future-of-smart-homes',
-      tag: 'Smart Tech',
+      tag: 'Smart Systems',
       filterCategory: 'Home Design',
-      title: 'The Future of Smart Homes',
+      title: 'Invisible Intelligence in Modern Residences',
       excerpt: '',
       date: 'May 10, 2026',
       image: ASSETS.blogSmartHome,
@@ -250,21 +250,21 @@ export const HomePage: React.FC<{ onNotify?: (msg: string) => void }> = ({ onNot
               </span>
 
               <h1 className="embassy-hero__title">
-                Creating a better tomorrow,{' '}
-                <span className="embassy-hero__title-soft">one landmark at a time.</span>
+                Architecture built to outlast,{' '}
+                <span className="embassy-hero__title-soft">from first sketch to keys.</span>
               </h1>
 
               <p className="embassy-hero__lead">
-                Tell us what you envision. We handle architectural design, engineering, permitting,
-                and turnkey construction — end to end by one dedicated team.
+                One integrated studio handling architecture, structural engineering, permitting,
+                and turnkey construction across North America, the UK, and West Africa.
               </p>
 
               <div className="home-hero__actions">
                 <Link to="/contact" className="btn-orange">
-                  Schedule a Call
+                  Book a Director Call
                 </Link>
                 <Link to="/projects" className="btn-glass-dark">
-                  Explore Portfolio
+                  View Built Works
                 </Link>
               </div>
             </div>
@@ -441,16 +441,15 @@ export const HomePage: React.FC<{ onNotify?: (msg: string) => void }> = ({ onNot
               <div className="why-glass-panel__intro">
                 <span className="eyebrow-badge">Why Colon</span>
                 <h2 className="why-glass-panel__title">
-                  Why discerning owners build with Colon.
+                  One studio. Zero handoff friction.
                 </h2>
                 <p className="why-glass-panel__lead">
-                  Coordinating architects, structural engineers, municipal permits, and general
-                  contractors is a full-time job — our integrated studio handles every discipline
-                  seamlessly.
+                  Managing separate architects, engineers, and contractors drains time and budget.
+                  Our integrated practice owns every discipline from feasibility through handover.
                 </p>
                 <div style={{ marginTop: 28 }}>
                   <Link to="/about" className="btn-orange">
-                    Learn More About Us
+                    About Our Practice
                   </Link>
                 </div>
               </div>
@@ -477,10 +476,10 @@ export const HomePage: React.FC<{ onNotify?: (msg: string) => void }> = ({ onNot
           <div className="main-container section-stack">
             <div className="section-header-center">
               <span className="eyebrow-badge">Our Capabilities</span>
-              <h2 className="section-h2">Quality service you get</h2>
+              <h2 className="section-h2">Integrated practice, end to end</h2>
               <p className="section-sub">
-                From bespoke custom homes and luxury renovations to commercial campuses and full
-                asset management, explore our specialized practices.
+                Custom residences, commercial campuses, structural renovations, and ongoing asset
+                stewardship — delivered under one roof.
               </p>
 
               <div className="tabs-bar glass" role="tablist" aria-label="Service categories">
@@ -522,15 +521,15 @@ export const HomePage: React.FC<{ onNotify?: (msg: string) => void }> = ({ onNot
           <div className="main-container section-stack">
             <div className="section-header-split">
               <div className="section-header-split__left">
-                <span className="eyebrow-badge">Journal &amp; Insights</span>
-                <h2 className="section-h2">Latest news</h2>
+                <span className="eyebrow-badge">Studio Journal</span>
+                <h2 className="section-h2">Field notes &amp; research</h2>
                 <p className="section-sub">
-                  Architectural research, net-zero building science, and residential value guides
-                  written by our design and engineering directors.
+                  Net-zero building science, material studies, and commissioning guides written by
+                  Colon’s design and engineering leads.
                 </p>
               </div>
               <Link to="/blog" className="btn-surface">
-                View all articles
+                Browse the Journal
               </Link>
             </div>
 

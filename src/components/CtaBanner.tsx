@@ -16,20 +16,20 @@ export const CtaBanner: React.FC = () => {
 
         <div className="main-container cta-photo-island__grid">
           <div className="cta-photo-island__left">
-            <span className="eyebrow-badge eyebrow-badge--glass-dark">Start Your Project</span>
+            <span className="eyebrow-badge eyebrow-badge--glass-dark">Commission a Build</span>
             <h2 className="cta-photo-island__title">
-              Let’s build something extraordinary together.
+              Ready to break ground on your next landmark?
             </h2>
             <p className="cta-photo-island__sub">
-              Partner with Colon’s architects, civil engineers, and project directors to take your
-              site from initial feasibility to turnkey handover.
+              Work directly with Colon’s architects, structural engineers, and project directors to
+              move from site feasibility to turnkey handover with one accountable team.
             </p>
             <div className="cta-photo-island__actions">
               <Link to="/contact" className="btn-orange">
-                Schedule a Consultation
+                Book a Director Call
               </Link>
               <Link to="/projects" className="btn-glass-dark">
-                Explore Portfolio
+                View Built Works
               </Link>
             </div>
           </div>
@@ -39,8 +39,8 @@ export const CtaBanner: React.FC = () => {
               <p className="cta-photo-island__kicker">Direct Advisory Desk</p>
               <h3 className="cta-photo-island__heading">Speak with a Project Director</h3>
               <p className="cta-photo-island__desc">
-                Share your timeline and site goals — we respond with a tailored roadmap within 24
-                business hours.
+                Outline your site, market, and timeline — we reply within one business day with
+                next steps.
               </p>
             </div>
 

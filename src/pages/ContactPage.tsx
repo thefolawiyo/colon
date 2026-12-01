@@ -33,13 +33,13 @@ export const ContactPage: React.FC<{ onNotify?: (msg: string) => void }> = ({ on
               </span>
 
               <h1 className="embassy-hero__title">
-                Contact Colon,{' '}
-                <span className="embassy-hero__title-soft">let’s build together.</span>
+                Start a conversation{' '}
+                <span className="embassy-hero__title-soft">with our directors.</span>
               </h1>
 
               <p className="embassy-hero__lead">
-                Whether you are planning a custom residence, evaluating a commercial site, or
-                inquiring about portfolio management, our senior directors are ready to assist.
+                Commissioning a custom estate, evaluating a commercial site, or exploring asset
+                stewardship? Speak directly with a senior director in your region.
               </p>
 
               <div className="home-hero__actions">
@@ -195,10 +195,10 @@ export const ContactPage: React.FC<{ onNotify?: (msg: string) => void }> = ({ on
             <div className="contact-form-col">
               <div className="contact-form-col__head">
                 <span className="eyebrow-badge">Project Brief</span>
-                <h2 className="contact-form-col__title">Have a project in mind?</h2>
+                <h2 className="contact-form-col__title">Tell us what you’re building</h2>
                 <p className="section-sub">
-                  Complete the brief below and a senior project director will respond within one
-                  business day.
+                  Share your site, scope, and target timeline — a senior project director will
+                  respond within one business day.
                 </p>
               </div>
 

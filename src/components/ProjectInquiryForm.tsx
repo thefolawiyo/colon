@@ -99,14 +99,14 @@ export const ProjectInquiryForm: React.FC<ProjectInquiryFormProps> = ({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim()) {
-      onNotify?.('Please enter your name and business email.');
+      onNotify?.('Please enter your name and email address.');
       return;
     }
     if (!agreed) {
-      onNotify?.('Please agree to the Terms of Use and Privacy Policy.');
+      onNotify?.('Please accept the Terms of Use and Privacy Policy to continue.');
       return;
     }
-    onNotify?.(`Thank you, ${name.trim()}! Our team will reach out shortly.`);
+    onNotify?.(`Brief received, ${name.trim()}. A project director will reply within one business day.`);
     setName('');
     setPhone('');
     setEmail('');
@@ -230,7 +230,7 @@ export const ProjectInquiryForm: React.FC<ProjectInquiryFormProps> = ({
           <input
             type="email"
             className="inquiry-input"
-            placeholder="Business Email"
+            placeholder="Work or personal email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
@@ -244,9 +244,9 @@ export const ProjectInquiryForm: React.FC<ProjectInquiryFormProps> = ({
             className={`inquiry-select ${budget ? 'has-value' : ''}`}
             value={budget}
             onChange={(e) => setBudget(e.target.value)}
-            aria-label="Select budget"
+            aria-label="Estimated project budget"
           >
-            <option value="">Select budget</option>
+            <option value="">Estimated budget</option>
             <option value="$250K - $500K">$250K - $500K</option>
             <option value="$500K - $1M">$500K - $1M</option>
             <option value="$1M - $5M">$1M - $5M</option>
@@ -262,9 +262,9 @@ export const ProjectInquiryForm: React.FC<ProjectInquiryFormProps> = ({
               className={`inquiry-select ${location ? 'has-value' : ''}`}
               value={location}
               onChange={(e) => setLocation(e.target.value)}
-              aria-label="Preferred Location"
+              aria-label="Project region"
             >
-              <option value="">Preferred Location</option>
+              <option value="">Project region</option>
               <option value="San Francisco & Atlanta, USA">San Francisco &amp; Atlanta, USA</option>
               <option value="Ikoyi, Lagos & Accra, Africa">Ikoyi, Lagos &amp; Accra, Africa</option>
               <option value="London, United Kingdom">London, United Kingdom</option>
@@ -281,9 +281,9 @@ export const ProjectInquiryForm: React.FC<ProjectInquiryFormProps> = ({
             className={`inquiry-select ${service ? 'has-value' : ''}`}
             value={service}
             onChange={(e) => setService(e.target.value)}
-            aria-label="Service you are interested in"
+            aria-label="Project scope"
           >
-            <option value="">Service you are interested in</option>
+            <option value="">Project scope</option>
             <option value="Residential Construction">Residential Construction</option>
             <option value="Commercial Construction">Commercial Construction</option>
             <option value="Property Management">Property Management</option>
@@ -298,7 +298,7 @@ export const ProjectInquiryForm: React.FC<ProjectInquiryFormProps> = ({
         <MessageSquare size={18} strokeWidth={ICON_STROKE} className="inquiry-field__icon" aria-hidden="true" />
         <textarea
           className="inquiry-textarea"
-          placeholder="Tell us about your site, timeline, and architectural goals..."
+          placeholder="Share your site location, target timeline, and architectural vision..."
           value={message}
           onChange={(e) => setMessage(e.target.value)}
         />
@@ -324,7 +324,7 @@ export const ProjectInquiryForm: React.FC<ProjectInquiryFormProps> = ({
             {agreed ? <Check size={13} strokeWidth={2.25} aria-hidden="true" /> : null}
           </span>
           <span className="inquiry-checkbox-text" onClick={(e) => e.stopPropagation()}>
-            <span onClick={() => setAgreed((prev) => !prev)}>I agree with </span>
+            <span onClick={() => setAgreed((prev) => !prev)}>I accept the </span>
             <Link to="/privacy-policy">Terms of Use</Link>
             <span onClick={() => setAgreed((prev) => !prev)}> and </span>
             <Link to="/privacy-policy">Privacy Policy</Link>
@@ -332,7 +332,7 @@ export const ProjectInquiryForm: React.FC<ProjectInquiryFormProps> = ({
         </div>
 
         <button type="submit" className="inquiry-send-btn">
-          <span>Send Message</span>
+          <span>Submit Brief</span>
           <Send size={15} strokeWidth={ICON_STROKE} aria-hidden="true" />
         </button>
       </div>
@@ -438,12 +438,12 @@ export const DetailSidebar: React.FC<{
 
       <div className="detail-sidebar__cta glass-ink glass-3d">
         <span className="eyebrow-badge eyebrow-badge--on-dark">Advisory</span>
-        <p className="detail-sidebar__cta-title">Have a project in mind?</p>
+        <p className="detail-sidebar__cta-title">Planning a build?</p>
         <p className="detail-sidebar__cta-sub">
-          Schedule a complimentary consultation with our architectural team.
+          Review feasibility, timelines, and budget with a senior project director.
         </p>
         <Link to="/contact" className="btn-orange btn-orange--med-16">
-          Schedule a free call
+          Book a Director Call
         </Link>
       </div>
     </aside>

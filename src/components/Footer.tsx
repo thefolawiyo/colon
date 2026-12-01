@@ -23,7 +23,7 @@ export const Footer: React.FC<FooterProps> = ({ onNotify }) => {
       onNotify?.('Please enter a valid email address.');
       return;
     }
-    onNotify?.(`Subscribed ${email.trim()} to Colon updates.`);
+    onNotify?.(`Subscribed ${email.trim()} to Colon’s quarterly dispatch.`);
     setEmail('');
   };
 
@@ -58,10 +58,10 @@ export const Footer: React.FC<FooterProps> = ({ onNotify }) => {
               <input
                 type="email"
                 className="footer__email-input"
-                placeholder="Enter your email for updates"
+                placeholder="Email for quarterly dispatches"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                aria-label="Enter your email for updates"
+                aria-label="Email for quarterly dispatches"
               />
               <button
                 type="submit"
@@ -137,7 +137,7 @@ export const Footer: React.FC<FooterProps> = ({ onNotify }) => {
                   Testimonials
                 </Link>
                 <Link to="/#faq" className="footer__col-link">
-                  FAQ’s
+                  FAQs
                 </Link>
                 <Link to="/privacy-policy" className="footer__col-link">
                   Privacy &amp; Terms
@@ -158,7 +158,7 @@ export const Footer: React.FC<FooterProps> = ({ onNotify }) => {
                   Leadership Team
                 </Link>
                 <Link to="/blog" className="footer__col-link">
-                  News &amp; Insights
+                  Studio Journal
                 </Link>
               </div>
             </div>
@@ -204,8 +204,8 @@ export const Footer: React.FC<FooterProps> = ({ onNotify }) => {
         <div className="footer__bottom-bar">
           <p className="footer__copyright">© 2026 Colon. All Rights Reserved.</p>
           <p className="footer__legal-note">
-            Architectural design, construction &amp; portfolio management across residential and
-            commercial developments.
+            Integrated architecture, engineering, and turnkey development across North America, the
+            UK, and West Africa.
           </p>
         </div>
       </div>

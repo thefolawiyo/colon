@@ -181,7 +181,7 @@ export const BlogDetailsPage: React.FC<{ onNotify?: (msg: string) => void }> = (
                 </ol>
 
                 <h2 id="blog-conclusion" className="detail-article__h2">
-                  Conclusion
+                  The Takeaway
                 </h2>
                 <p className="detail-article__p">
                   Energy-efficient architecture rewards owners every day through quieter interiors,

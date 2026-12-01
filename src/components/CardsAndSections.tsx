@@ -581,10 +581,11 @@ export const FaqSection: React.FC<{ compactBottom?: boolean; island?: boolean }>
   const content = (
     <div className="main-container faq-sec__inner">
       <div className="faq-sec__header">
-        <span className="eyebrow-badge">Support &amp; FAQ</span>
-        <h2 className="faq-sec__title">Frequently asked questions</h2>
+        <span className="eyebrow-badge">Common Questions</span>
+        <h2 className="faq-sec__title">How we work</h2>
         <p className="faq-sec__sub">
-          Clear answers on timelines, construction standards, sustainability, and project delivery.
+          Straight answers on our regions, quality benchmarks, net-zero standards, and turnkey
+          process.
         </p>
       </div>
 

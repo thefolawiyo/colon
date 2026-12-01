@@ -95,19 +95,18 @@ export const ServicesPage: React.FC<{ onNotify?: (msg: string) => void }> = ({ o
               </span>
 
               <h1 className="embassy-hero__title">
-                Bringing your vision to life,{' '}
-                <span className="embassy-hero__title-soft">from blueprint to handover.</span>
+                Design, engineering, and build{' '}
+                <span className="embassy-hero__title-soft">under one roof.</span>
               </h1>
 
               <p className="embassy-hero__lead">
-                Colon’s commitment to excellence extends beyond constructing buildings — we
-                architect, engineer, and manage enduring spaces on a transparent schedule and locked
-                budget.
+                We take residential and commercial sites from feasibility through final handover —
+                with a locked budget, transparent schedule, and a single accountable team.
               </p>
 
               <div className="home-hero__actions">
                 <a href="#project-inquiry" className="btn-orange">
-                  Schedule a Call
+                  Start a Project Brief
                 </a>
                 <a href="#core-practice" className="btn-glass-dark">
                   Explore Practices
@@ -310,10 +309,10 @@ export const ServicesPage: React.FC<{ onNotify?: (msg: string) => void }> = ({ o
             <div className="main-container services-inquiry-inner">
               <div className="section-header-center">
                 <span className="eyebrow-badge">Project Inquiry</span>
-                <h2 className="section-h2">Have a project in mind?</h2>
+                <h2 className="section-h2">Scope your build with our directors</h2>
                 <p className="section-sub">
-                  Share your project parameters below and our advisory team will prepare a tailored
-                  consultation.
+                  Share your site parameters and timeline below — we’ll follow up within one
+                  business day with a tailored consultation plan.
                 </p>
               </div>
 

@@ -6,10 +6,10 @@ import { ICON_STROKE } from './Icons';
 
 const NAV_ITEMS = [
   { label: 'Home', to: '/', matchPrefix: '/' },
-  { label: 'About Us', to: '/about', matchPrefix: '/about' },
+  { label: 'About', to: '/about', matchPrefix: '/about' },
   { label: 'Projects', to: '/projects', matchPrefix: '/project' },
   { label: 'Services', to: '/services', matchPrefix: '/services' },
-  { label: 'News', to: '/blog', matchPrefix: '/blog' },
+  { label: 'Journal', to: '/blog', matchPrefix: '/blog' },
   { label: 'Contact', to: '/contact', matchPrefix: '/contact' },
 ];
 
@@ -82,13 +82,13 @@ export const Navbar: React.FC = () => {
             to="/services#project-inquiry"
             className={onHeroGlass ? 'navbar__ghost-btn' : 'btn-white-pill'}
           >
-            Get a Quote
+            Start a Brief
           </Link>
           <Link
             to="/contact"
             className={onHeroGlass ? 'btn-glass-white' : 'btn-orange btn-md-primary'}
           >
-            Schedule a Call
+            Book a Call
           </Link>
         </div>
 
@@ -126,10 +126,10 @@ export const Navbar: React.FC = () => {
             </div>
             <div className="navbar__mobile-actions">
               <Link to="/services#project-inquiry" className="btn-glass-dark">
-                Get a Quote
+                Start a Brief
               </Link>
               <Link to="/contact" className="btn-orange">
-                Schedule a Call
+                Book a Call
               </Link>
             </div>
           </nav>

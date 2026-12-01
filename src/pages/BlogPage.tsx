@@ -64,14 +64,14 @@ export const BlogPage: React.FC<{ onNotify?: (msg: string) => void }> = ({ onNot
                 </span>
 
                 <h1 className="embassy-hero__title">
-                  Latest news &amp; insights,{' '}
-                  <span className="embassy-hero__title-soft">from our studio.</span>
+                  Field notes on architecture{' '}
+                  <span className="embassy-hero__title-soft">&amp; building science.</span>
                 </h1>
               </div>
 
               <p className="embassy-hero__lead blog-hero__lead">
-                Architectural research, net-zero construction strategies, and market insights
-                written directly by Colon’s design and engineering directors.
+                Practical essays on net-zero envelopes, material longevity, and commissioning —
+                written by Colon’s architects and engineering leads.
               </p>
             </div>
 
@@ -145,8 +145,8 @@ export const BlogPage: React.FC<{ onNotify?: (msg: string) => void }> = ({ onNot
           <div className="main-container section-stack">
             <div className="section-header-split" style={{ alignItems: 'center' }}>
               <div className="section-header-split__left">
-                <span className="eyebrow-badge">Browse Archive</span>
-                <h2 className="section-h2">All articles</h2>
+                <span className="eyebrow-badge">Journal Archive</span>
+                <h2 className="section-h2">All dispatches</h2>
               </div>
 
               <div className="tabs-bar glass" role="tablist" aria-label="Blog categories">

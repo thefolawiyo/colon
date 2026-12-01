@@ -22,23 +22,23 @@ import { ASSETS, TEAM_MEMBERS } from '../data/siteData';
 const CORE_VALUES = [
   {
     num: '01',
-    title: 'Architectural Quality',
-    desc: 'Uncompromising structural engineering, material craftsmanship, and multi-stage quality inspections across every build.',
+    title: 'Structural Rigor',
+    desc: 'Every frame, joint, and envelope passes multi-stage engineering audits before a finish goes on.',
   },
   {
     num: '02',
-    title: 'Continuous Innovation',
-    desc: 'Smart home integration, modern prefabrication workflows, and forward-looking spatial planning.',
+    title: 'Applied Building Science',
+    desc: 'Passive solar orientation, precision prefabrication, and quiet home intelligence built into the structure.',
   },
   {
     num: '03',
-    title: 'Client Partnership',
-    desc: 'Transparent milestones, dedicated project directors, and bespoke design tailored around how people actually live.',
+    title: 'Direct Accountability',
+    desc: 'One dedicated project director, open-book milestones, and fixed-scope budgets from sketch to keys.',
   },
   {
     num: '04',
-    title: 'Lasting Sustainability',
-    desc: 'Passive solar orientation, high-efficiency thermal envelopes, and low-carbon materials built for generations.',
+    title: 'Generational Longevity',
+    desc: 'Low-carbon assemblies and natural materials chosen to lower operating costs and age with grace.',
   },
 ];
 
@@ -157,14 +157,14 @@ export const AboutPage: React.FC<{ onNotify?: (msg: string) => void }> = ({ onNo
               </span>
 
               <h1 className="embassy-hero__title">
-                We’re building enduring communities,{' '}
-                <span className="embassy-hero__title-soft">architected for generations.</span>
+                Two decades of craft,{' '}
+                <span className="embassy-hero__title-soft">engineered for generations.</span>
               </h1>
 
               <p className="embassy-hero__lead">
-                With nearly two decades uniting architectural design, civil engineering, and turnkey
-                construction under one roof, Colon crafts residential enclaves and commercial
-                destinations built for real life.
+                Founded in 2005, Colon unites architectural design, civil engineering, and turnkey
+                construction under one roof — crafting residences and commercial spaces built to
+                endure.
               </p>
 
               <div className="home-hero__actions">
@@ -243,10 +243,10 @@ export const AboutPage: React.FC<{ onNotify?: (msg: string) => void }> = ({ onNo
           <div className="main-container about-story">
             <div className="about-story__left">
               <span className="eyebrow-badge">Our Heritage</span>
-              <h2 className="section-h2">Our story &amp; guiding values</h2>
+              <h2 className="section-h2">Heritage &amp; principles</h2>
               <p className="section-sub">
-                Founded in 2005, Colon has grown into a multidisciplinary team of over 200
-                architects, engineers, and project managers.
+                Over 200 architects, structural engineers, and project directors aligned around one
+                standard of delivery.
               </p>
             </div>
 
@@ -460,10 +460,10 @@ export const AboutPage: React.FC<{ onNotify?: (msg: string) => void }> = ({ onNo
           <div className="main-container section-stack">
             <div className="section-header-center">
               <span className="eyebrow-badge">Global Leadership</span>
-              <h2 className="section-h2">Our experienced team</h2>
+              <h2 className="section-h2">The directors behind the work</h2>
               <p className="section-sub">
-                Multidisciplinary leaders across San Francisco, Atlanta, Ikoyi (Lagos), London, and
-                Toronto uniting architectural design, civil engineering, and turnkey execution.
+                Design, engineering, and capital leads across San Francisco, Atlanta, Ikoyi,
+                London, Toronto, and Accra.
               </p>
             </div>
 

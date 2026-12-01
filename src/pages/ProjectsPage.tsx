@@ -95,19 +95,18 @@ export const ProjectsPage: React.FC<{ onNotify?: (msg: string) => void }> = ({ o
                 </span>
 
                 <h1 className="embassy-hero__title">
-                  Explore our developments,{' '}
-                  <span className="embassy-hero__title-soft">crafted to endure.</span>
+                  Built works across{' '}
+                  <span className="embassy-hero__title-soft">four continents.</span>
                 </h1>
 
                 <p className="embassy-hero__lead">
-                  Select a signature landmark from our live directory to inspect its architectural
-                  case study, or filter the portfolio below by location, asset type, and investment
-                  range.
+                  Inspect architectural case studies from our landmark directory, or filter the
+                  portfolio below by region, typology, and investment range.
                 </p>
 
                 <div className="home-hero__actions">
                   <a href="#projects-grid" className="btn-orange">
-                    Browse All Properties
+                    Browse Portfolio
                   </a>
                 </div>
               </div>
@@ -213,7 +212,7 @@ export const ProjectsPage: React.FC<{ onNotify?: (msg: string) => void }> = ({ o
               </label>
 
               <button type="submit" className="btn-orange">
-                Find Property
+                Filter Portfolio
               </button>
             </form>
           </div>
@@ -224,18 +223,18 @@ export const ProjectsPage: React.FC<{ onNotify?: (msg: string) => void }> = ({ o
           <div className="main-container section-stack">
             <div className="section-header-split">
               <div className="section-header-split__left">
-                <span className="eyebrow-badge">All Properties</span>
-                <h2 className="section-h2">Our exceptional projects</h2>
+                <span className="eyebrow-badge">Built Works</span>
+                <h2 className="section-h2">Selected portfolio</h2>
                 <p className="section-sub">
-                  Explore our portfolio to see the breadth and precision of our work across
-                  residential, commercial, and mixed-use developments.
+                  Residential enclaves, commercial headquarters, and adaptive-reuse landmarks
+                  delivered from schematic design through handover.
                 </p>
               </div>
             </div>
 
             {filteredProperties.length === 0 ? (
               <div className="empty-filter-box">
-                <p className="section-sub">No properties matched your current filters.</p>
+                <p className="section-sub">No projects match those criteria yet.</p>
                 <button
                   type="button"
                   className="btn-surface"

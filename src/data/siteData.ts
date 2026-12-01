@@ -390,27 +390,27 @@ export interface FaqItem {
 export const FAQS: FaqItem[] = [
   {
     id: 'faq-1',
-    question: 'How long has Colon been in business?',
+    question: 'How long has Colon been operating?',
     answer:
-      'Colon was founded in 2005 by Marcus Sterling in San Francisco, and for over two decades we have delivered more than 500 residential and commercial landmarks across North America, the UK, and West Africa.',
+      'Founded in 2005 by Marcus Sterling in San Francisco, Colon has delivered over 500 residential and commercial landmarks across North America, the United Kingdom, and West Africa.',
   },
   {
     id: 'faq-2',
-    question: 'Which regions does Colon serve?',
+    question: 'Which markets do you build in?',
     answer:
-      'Anchored by our San Francisco headquarters and our Ikoyi, Lagos design studio, Colon executes custom estates, commercial developments, and cross-border advisory mandates across the United States, Nigeria & Ghana, the United Kingdom, and Canada.',
+      'Operating from our San Francisco headquarters and Ikoyi, Lagos studio, we execute custom estates, commercial developments, and diaspora advisory builds across the United States, Nigeria, Ghana, the UK, and Canada.',
   },
   {
     id: 'faq-3',
-    question: 'How does Colon ensure the quality of its work?',
+    question: 'How do you guarantee build quality and budget discipline?',
     answer:
-      'Quality is at the heart of everything we do at Colon. We follow a rigorous quality assurance process involving multi-stage engineering inspections, premium sustainable materials, and comprehensive post-handover warranties.',
+      'Every project is led by a dedicated director under a fixed-scope schedule. Multi-stage structural inspections, vetted sustainable materials, and a 10-year structural warranty protect every handover.',
   },
   {
     id: 'faq-4',
-    question: "What is Colon's approach to sustainability?",
+    question: 'What is your approach to net-zero sustainability?',
     answer:
-      'Sustainability is a core pillar at Colon. We integrate passive solar orientation, high-efficiency thermal envelopes, and low-carbon materials into every project so our buildings perform beautifully for generations.',
+      'We design sustainability into the envelope from day one — combining passive solar orientation, continuous thermal insulation, and flush solar readiness to cut lifetime energy demand by up to 40%.',
   },
 ];
 
@@ -433,11 +433,11 @@ export const FEATURED_BLOG_SLIDES: BlogPostItem[] = [
   {
     id: 'fb-1',
     slug: 'the-future-of-smart-homes',
-    tag: 'Smart Tech',
+    tag: 'Smart Systems',
     filterCategory: 'Home Design',
-    title: 'The Future of Smart Homes',
+    title: 'Invisible Intelligence in Modern Residences',
     excerpt:
-      'From architectural circadian lighting to invisible climate automation, discover how integrated home intelligence elevates daily comfort without visual clutter.',
+      'From circadian architectural lighting to quiet climate automation, see how integrated home systems elevate daily comfort without visual clutter.',
     date: 'May 10, 2026',
     image: ASSETS.blogSmartHome,
     authorName: 'Dr. Amara Robinson',
@@ -449,9 +449,9 @@ export const FEATURED_BLOG_SLIDES: BlogPostItem[] = [
     slug: 'benefits-of-energy-efficient-homes',
     tag: 'Net-Zero Living',
     filterCategory: 'Sustainability',
-    title: 'Benefits of Energy-Efficient Homes',
+    title: 'The Economics of Net-Zero Residential Envelopes',
     excerpt:
-      'Explore how flush solar roof arrays, airtight thermal envelopes, and triple-pane glazing slash operating costs while boosting long-term property equity.',
+      'How flush solar arrays, airtight thermal assemblies, and triple-pane glazing lower lifetime operating costs while strengthening asset value.',
     date: 'Apr 18, 2026',
     image: ASSETS.blogEnergySolar,
     authorName: 'Dr. Amara Robinson',
@@ -461,11 +461,11 @@ export const FEATURED_BLOG_SLIDES: BlogPostItem[] = [
   {
     id: 'fb-3',
     slug: '5-ways-to-increase-your-homes-value',
-    tag: 'Home Improvement',
+    tag: 'Value Strategy',
     filterCategory: 'Renovation',
-    title: "5 Ways to Increase Your Home's Value",
+    title: 'Five Architectural Upgrades That Compound Equity',
     excerpt:
-      'Strategic upgrades — from retractable indoor-outdoor glass terraces to bespoke stone kitchens — that deliver immediate lifestyle and generational equity returns.',
+      'High-return interventions — from retractable indoor-outdoor glass terraces to bespoke stone kitchens — built for immediate livability and resale resilience.',
     date: 'Mar 22, 2026',
     image: ASSETS.blogHomeValue,
     authorName: 'Alistair Whitmore, RIBA',
@@ -480,9 +480,9 @@ export const BLOG_GRID_POSTS: BlogPostItem[] = [
     slug: 'benefits-of-energy-efficient-homes',
     tag: 'Green Building',
     filterCategory: 'Sustainability',
-    title: 'The Benefits of Sustainable Building Practices',
+    title: 'Mass Timber & Passive Solar: Low-Carbon Playbook',
     excerpt:
-      'How mass-timber framing, planted green roofs, and passive solar orientation lower lifetime carbon and operating costs.',
+      'How engineered timber framing, planted roofs, and solar orientation reduce embodied carbon and annual energy loads.',
     date: 'Feb 20, 2026',
     image: ASSETS.blogSustainableTimber,
     authorName: 'Dr. Amara Robinson',
@@ -492,11 +492,11 @@ export const BLOG_GRID_POSTS: BlogPostItem[] = [
   {
     id: 'bg-2',
     slug: '5-ways-to-increase-your-homes-value',
-    tag: 'Home Improvement',
+    tag: 'Value Strategy',
     filterCategory: 'Renovation',
-    title: "5 Ways to Increase Your Home's Value",
+    title: 'Five Architectural Upgrades That Compound Equity',
     excerpt:
-      'Targeted architectural renovations and indoor-outdoor living spaces that maximize comfort today and equity tomorrow.',
+      'Targeted structural renovations and indoor-outdoor living spaces that elevate daily life and long-term valuation.',
     date: 'Jan 29, 2026',
     image: ASSETS.blogHomeValue,
     authorName: 'Alistair Whitmore, RIBA',
@@ -506,11 +506,11 @@ export const BLOG_GRID_POSTS: BlogPostItem[] = [
   {
     id: 'bg-3',
     slug: 'how-to-plan-your-dream-home',
-    tag: 'Home Design',
+    tag: 'Commissioning',
     filterCategory: 'Home Design',
-    title: 'How to Plan and Build Your Dream Home',
+    title: 'Commissioning a Custom Estate: From Site to Keys',
     excerpt:
-      'A step-by-step blueprint from site feasibility and material curation to structural engineering and final walkthrough.',
+      'A practical roadmap covering zoning feasibility, material curation, structural engineering, and turnkey handover.',
     date: 'Jan 15, 2026',
     image: ASSETS.blogDreamPlan,
     authorName: 'Camille Jean-Baptiste',
