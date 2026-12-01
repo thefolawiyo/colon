@@ -209,7 +209,7 @@
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
   color: #ffffff;
   text-align: left;
-  transition: all 0.3s var(--ease-glass);
+  transition: background-color 0.3s var(--ease-glass), border-color 0.3s var(--ease-glass), color 0.3s var(--ease-glass), transform 0.3s var(--ease-glass);
 }
 
 .projects-pin-row:hover {
@@ -491,7 +491,7 @@
   justify-content: center;
   color: #ffffff;
   flex-shrink: 0;
-  transition: all 0.32s var(--ease-glass);
+  transition: background-color 0.32s var(--ease-glass), border-color 0.32s var(--ease-glass), color 0.32s var(--ease-glass), transform 0.32s var(--ease-glass);
 }
 
 .hero-glass-widget__orb svg {
@@ -577,7 +577,7 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  transition: all 0.22s var(--ease-glass);
+  transition: background-color 0.22s var(--ease-glass), border-color 0.22s var(--ease-glass), color 0.22s var(--ease-glass), transform 0.22s var(--ease-glass);
 }
 
 .hero-angle-pill:hover {
@@ -628,7 +628,7 @@
   font-weight: 500;
   color: rgba(255, 255, 255, 0.72);
   border: 1px solid transparent;
-  transition: all 0.25s var(--ease-glass);
+  transition: background-color 0.25s var(--ease-glass), border-color 0.25s var(--ease-glass), color 0.25s var(--ease-glass), transform 0.25s var(--ease-glass);
 }
 
 .hero-glass-widget__tab:hover {
@@ -924,7 +924,7 @@
   line-height: var(--leading-ui);
   color: var(--color-gray-6);
   white-space: nowrap;
-  transition: all 0.25s var(--ease-glass);
+  transition: background-color 0.25s var(--ease-glass), border-color 0.25s var(--ease-glass), color 0.25s var(--ease-glass), transform 0.25s var(--ease-glass);
 }
 
 .tab-btn:hover {
@@ -1961,7 +1961,7 @@
   font-size: var(--text-sm);
   line-height: var(--leading-ui);
   color: var(--color-secondary);
-  transition: all 0.25s var(--ease-glass);
+  transition: background-color 0.25s var(--ease-glass), border-color 0.25s var(--ease-glass), color 0.25s var(--ease-glass), transform 0.25s var(--ease-glass);
 }
 
 .contact-pill-btn:hover {
@@ -1993,7 +1993,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .contact-social-btn:hover {
@@ -2146,7 +2146,7 @@
 
   .embassy-hero__grid,
   .projects-hero__top {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
     gap: 36px;
   }
@@ -2185,7 +2185,7 @@
   }
 
   .why-glass-panel__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 36px;
   }
 
@@ -2210,7 +2210,7 @@
   }
 
   .blog-featured-track {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .about-hero-gallery {
@@ -2242,7 +2242,7 @@
   }
 
   .achievements-row-3 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .detail-img-pair {
@@ -2278,10 +2278,61 @@
   .projects-glass-bar {
     flex-direction: column;
     align-items: stretch;
+    flex-wrap: nowrap;
+    border-radius: 22px;
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .projects-glass-input-box {
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    border-radius: 14px;
+  }
+
+  .projects-glass-select-box {
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    border-radius: 14px;
+    justify-content: space-between;
+  }
+
+  .projects-glass-select {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
   }
 
   .projects-glass-bar .btn-orange {
+    flex: 0 0 auto;
     width: 100%;
+    min-height: 48px;
+  }
+
+  .tabs-bar {
+    width: 100%;
+    border-radius: 18px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 6px;
+    gap: 6px;
+  }
+
+  .tab-btn {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.3;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .hero-glass-widget__num {
@@ -2293,7 +2344,7 @@
   }
 
   .why-glass-cards {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .inner-hero-island {
@@ -2309,7 +2360,7 @@
   .cards-grid-2,
   .achievements-row-4,
   .values-bento-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .blog-featured-card {

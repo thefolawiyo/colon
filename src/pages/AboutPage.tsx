@@ -354,7 +354,7 @@ export const AboutPage: React.FC<{ onNotify?: (msg: string) => void }> = ({ onNo
                       <div className="achv__metric-meter" aria-hidden="true">
                         <span
                           className="achv__metric-meter-fill"
-                          style={{ width: `${isActive ? m.fillPct : 28}%` }}
+                          style={{ transform: `scaleX(${(isActive ? m.fillPct : 28) / 100})` }}
                         />
                       </div>
 

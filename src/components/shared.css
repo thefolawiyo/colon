@@ -107,7 +107,7 @@
   line-height: 1;
   color: rgba(20, 22, 25, 0.76);
   white-space: nowrap;
-  transition: all 0.25s var(--ease-glass);
+  transition: background-color 0.25s var(--ease-glass), border-color 0.25s var(--ease-glass), color 0.25s var(--ease-glass), transform 0.25s var(--ease-glass);
 }
 
 .navbar__link:hover {
@@ -167,7 +167,7 @@
   line-height: 1;
   color: #ffffff;
   white-space: nowrap;
-  transition: all 0.35s var(--ease-glass);
+  transition: background-color 0.35s var(--ease-glass), border-color 0.35s var(--ease-glass), color 0.35s var(--ease-glass), transform 0.35s var(--ease-glass);
 }
 
 .navbar__ghost-btn:hover {
@@ -189,7 +189,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: all 0.25s var(--ease-glass);
+  transition: background-color 0.25s var(--ease-glass), border-color 0.25s var(--ease-glass), color 0.25s var(--ease-glass), transform 0.25s var(--ease-glass);
 }
 
 .navbar--hero .navbar__hamburger {
@@ -415,7 +415,7 @@
   font-size: var(--text-sm);
   font-weight: 500;
   color: #ffffff;
-  transition: all 0.32s var(--ease-glass);
+  transition: background-color 0.32s var(--ease-glass), border-color 0.32s var(--ease-glass), color 0.32s var(--ease-glass), transform 0.32s var(--ease-glass);
 }
 
 .cta-glass-row:hover {
@@ -426,7 +426,7 @@
 
 @media (max-width: 1100px) {
   .cta-photo-island__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 36px;
     padding-top: 56px;
     padding-bottom: 56px;
@@ -453,6 +453,14 @@
 
   .navbar__mobile-actions {
     flex-direction: column;
+    gap: 10px;
+  }
+
+  .navbar__mobile-actions > * {
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: 46px;
+    justify-content: center;
   }
 }
 
@@ -771,7 +779,7 @@
 
 @media (max-width: 1100px) {
   .footer__top {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 48px;
     padding: 64px 0 44px;
   }
@@ -1241,7 +1249,7 @@
 
 @media (max-width: 1100px) {
   .testimonials-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1344,7 +1352,7 @@
 
 @media (max-width: 1100px) {
   .faq-box {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1558,6 +1566,12 @@
   .inquiry-row {
     flex-direction: column;
     gap: 14px;
+  }
+
+  .inquiry-row > .inquiry-field,
+  .inquiry-row > .inquiry-phone-group {
+    flex: 0 0 auto;
+    width: 100%;
   }
 }
 

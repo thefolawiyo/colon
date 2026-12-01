@@ -223,8 +223,9 @@ export const TestimonialsSection: React.FC<{ id?: string; island?: boolean }> = 
   const [direction, setDirection] = useState<'next' | 'prev'>('next');
   const [isPaused, setIsPaused] = useState(false);
   const [isHoverPaused, setIsHoverPaused] = useState(false);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50 });
   const touchStartX = useRef<number | null>(null);
+  const portraitCardRef = useRef<HTMLDivElement | null>(null);
+  const portraitSheenRef = useRef<HTMLDivElement | null>(null);
 
   const total = TESTIMONIALS.length;
   const active = TESTIMONIALS[activeIndex];
@@ -260,18 +261,24 @@ export const TestimonialsSection: React.FC<{ id?: string; island?: boolean }> = 
   }, [activeIndex, effectivelyPaused, handleNext]);
 
   const handlePortraitMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
+    const card = portraitCardRef.current;
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
-    setTilt({
-      rx: (0.5 - py) * 7,
-      ry: (px - 0.5) * 7,
-      gx: px * 100,
-      gy: py * 100,
-    });
+    const rx = ((0.5 - py) * 7).toFixed(2);
+    const ry = ((px - 0.5) * 7).toFixed(2);
+    card.style.transform = `perspective(1100px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    if (portraitSheenRef.current) {
+      portraitSheenRef.current.style.background = `radial-gradient(circle 260px at ${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%, rgba(255, 255, 255, 0.2), transparent 65%)`;
+    }
   };
 
-  const resetTilt = () => setTilt({ rx: 0, ry: 0, gx: 50, gy: 50 });
+  const resetTilt = () => {
+    if (portraitCardRef.current) {
+      portraitCardRef.current.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg)';
+    }
+  };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.key === 'ArrowRight') {
@@ -412,17 +419,10 @@ export const TestimonialsSection: React.FC<{ id?: string; island?: boolean }> = 
       <div className="tstage__spotlight">
         {/* Left: Interactive 3D Portrait & Project Dossier */}
         <div
+          ref={portraitCardRef}
           className="tstage__portrait-card"
           onMouseMove={handlePortraitMove}
           onMouseLeave={resetTilt}
-          style={
-            {
-              '--rx': `${tilt.rx}deg`,
-              '--ry': `${tilt.ry}deg`,
-              '--gx': `${tilt.gx}%`,
-              '--gy': `${tilt.gy}%`,
-            } as React.CSSProperties
-          }
         >
           <div className="tstage__portrait-media">
             {TESTIMONIALS.map((item, idx) => (
@@ -436,7 +436,7 @@ export const TestimonialsSection: React.FC<{ id?: string; island?: boolean }> = 
               />
             ))}
             <div className="tstage__portrait-scrim" aria-hidden="true" />
-            <div className="tstage__portrait-sheen" aria-hidden="true" />
+            <div ref={portraitSheenRef} className="tstage__portrait-sheen" aria-hidden="true" />
           </div>
 
           <div
