@@ -1,5 +1,16 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import {
+  Users,
+  Building2,
+  Globe,
+  Star,
+  Award,
+  ArrowUpRight,
+  ArrowLeft,
+  ArrowRight,
+} from 'lucide-react';
+import { ICON_STROKE } from '../components/Icons';
 import { BgElements } from '../components/BgElements';
 import { Navbar } from '../components/Navbar';
 import { CtaBanner } from '../components/CtaBanner';
@@ -31,8 +42,91 @@ const CORE_VALUES = [
   },
 ];
 
+const IMPACT_METRICS = [
+  {
+    id: 'clients',
+    end: 10,
+    suffix: 'K+',
+    label: 'Satisfied Clients',
+    tag: 'Global Trust',
+    detail: '98.4% referral rate across the US, Africa, UK & Canada.',
+    fillPct: 96,
+    icon: <Users size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+  {
+    id: 'projects',
+    end: 500,
+    suffix: '+',
+    label: 'Completed Projects',
+    tag: 'Turnkey Builds',
+    detail: 'Custom family estates, mixed-use villages & corporate towers.',
+    fillPct: 92,
+    icon: <Building2 size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+  {
+    id: 'markets',
+    end: 19,
+    suffix: '',
+    label: 'Regional Markets',
+    tag: '4 Continents',
+    detail: 'Anchored by studios in San Francisco, Lagos, London & Toronto.',
+    fillPct: 84,
+    icon: <Globe size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+  {
+    id: 'specialists',
+    end: 200,
+    suffix: '+',
+    label: 'Specialists',
+    tag: 'In-House Team',
+    detail: 'AIA & RIBA architects, COREN engineers & project directors.',
+    fillPct: 88,
+    icon: <Star size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+];
+
+const AWARD_MILESTONES = [
+  {
+    year: '2020',
+    title: 'National Builder of the Year',
+    issuer: 'Architectural & Construction Guild',
+    badge: 'Craftsmanship Honor',
+    highlight: '99.2% On-Time Handover',
+    summary:
+      'Honored for single-team engineering accountability, zero-defect handover standards, and bespoke residential execution across flagship communities.',
+  },
+  {
+    year: '2021',
+    title: 'Sustainable Design Award (USGBC)',
+    issuer: 'U.S. Green Building Council',
+    badge: 'Net-Zero Leadership',
+    highlight: 'LEED Platinum Envelopes',
+    summary:
+      'Recognized for integrating passive solar orientation, airtight thermal envelopes, and low-carbon mass-timber engineering into luxury living.',
+  },
+  {
+    year: '2022',
+    title: 'Top 50 Fastest-Growing Firms',
+    issuer: 'Global Real Estate & Design Index',
+    badge: 'International Expansion',
+    highlight: '4 Global Studio Hubs',
+    summary:
+      'Ranked among the top multidisciplinary practices worldwide following rapid cross-border expansion across North America, the UK, and West Africa.',
+  },
+];
+
 export const AboutPage: React.FC<{ onNotify?: (msg: string) => void }> = ({ onNotify }) => {
   const [teamSlide, setTeamSlide] = useState(0);
+  const [activeMetricId, setActiveMetricId] = useState<string>('clients');
+  const [activeAwardIdx, setActiveAwardIdx] = useState(1);
+
+  const activeAward = AWARD_MILESTONES[activeAwardIdx];
+
+  const handleMetricMove = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  };
 
   const rotatedTeam = [
     [TEAM_MEMBERS[0], TEAM_MEMBERS[1], TEAM_MEMBERS[2]],
@@ -113,18 +207,7 @@ export const AboutPage: React.FC<{ onNotify?: (msg: string) => void }> = ({ onNo
                   className="hero-glass-widget__orb"
                   aria-label="View completed projects"
                 >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M7 17 17 7" />
-                    <path d="M7 7h10v10" />
-                  </svg>
+                  <ArrowUpRight size={20} strokeWidth={ICON_STROKE} aria-hidden="true" />
                 </Link>
               </div>
 
@@ -222,59 +305,149 @@ export const AboutPage: React.FC<{ onNotify?: (msg: string) => void }> = ({ onNo
           </div>
         </section>
 
-        {/* 3. Our Achievements (Rounded-[30px] Island) */}
+        {/* 3. Our Achievements (Interactive Impact Bento + Award Timeline Stage) */}
         <section className="achievements-sec">
           <div className="section-island-wrap">
-            <div className="main-container section-stack">
-              <div className="section-header-center">
-                <span className="eyebrow-badge">Milestones &amp; Recognition</span>
-                <h2 className="section-h2">Our achievements</h2>
-                <p className="section-sub">
-                  Serving clients across global markets with internationally recognized design and
-                  sustainability credentials.
-                </p>
+            <div className="main-container achv">
+              <div className="achv__header">
+                <div className="achv__header-left">
+                  <span className="eyebrow-badge">Milestones &amp; Recognition</span>
+                  <h2 className="section-h2">Our achievements</h2>
+                  <p className="achv__sub">
+                    Two decades of measurable impact — pairing architectural precision with
+                    internationally recognized sustainability and delivery credentials.
+                  </p>
+                </div>
+
+                <div className="achv__tenure-pill">
+                  <span className="tstage__live-dot" aria-hidden="true" />
+                  <span>20+ Years · Est. 2005</span>
+                </div>
               </div>
 
-              <div className="achievements-stats">
-                <div className="achievements-row-4">
-                  <div className="stat-card">
-                    <p className="stat-card__value">
-                      <CountUpStat end={10} suffix="K+" />
-                    </p>
-                    <p className="stat-card__label">Satisfied Clients</p>
+              {/* Interactive 4-Column Impact Bento */}
+              <div className="achv__metrics">
+                {IMPACT_METRICS.map((m) => {
+                  const isActive = activeMetricId === m.id;
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      className={`achv__metric-card ${isActive ? 'achv__metric-card--active' : ''}`}
+                      onMouseEnter={() => setActiveMetricId(m.id)}
+                      onFocus={() => setActiveMetricId(m.id)}
+                      onClick={() => setActiveMetricId(m.id)}
+                      onMouseMove={handleMetricMove}
+                    >
+                      <div className="achv__metric-top">
+                        <span className="achv__metric-icon">{m.icon}</span>
+                        <span className="achv__metric-tag">{m.tag}</span>
+                      </div>
+
+                      <div className="achv__metric-num-wrap">
+                        <p className="achv__metric-val">
+                          <CountUpStat end={m.end} suffix={m.suffix} />
+                        </p>
+                        <p className="achv__metric-label">{m.label}</p>
+                      </div>
+
+                      <div className="achv__metric-meter" aria-hidden="true">
+                        <span
+                          className="achv__metric-meter-fill"
+                          style={{ width: `${isActive ? m.fillPct : 28}%` }}
+                        />
+                      </div>
+
+                      <p className="achv__metric-detail">{m.detail}</p>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Interactive Chronological Awards & Recognition Stage */}
+              <div className="achv__awards-stage">
+                <div className="achv__timeline" role="tablist" aria-label="Award milestones">
+                  <div className="achv__timeline-head">
+                    <span className="achv__timeline-kicker">Industry Recognition</span>
+                    <span className="achv__timeline-count">
+                      0{activeAwardIdx + 1} / 0{AWARD_MILESTONES.length}
+                    </span>
                   </div>
-                  <div className="stat-card">
-                    <p className="stat-card__value">
-                      <CountUpStat end={500} suffix="+" />
-                    </p>
-                    <p className="stat-card__label">Completed Projects</p>
-                  </div>
-                  <div className="stat-card">
-                    <p className="stat-card__value">
-                      <CountUpStat end={19} />
-                    </p>
-                    <p className="stat-card__label">Regional Markets</p>
-                  </div>
-                  <div className="stat-card">
-                    <p className="stat-card__value">
-                      <CountUpStat end={200} suffix="+" />
-                    </p>
-                    <p className="stat-card__label">Specialists</p>
+
+                  <div className="achv__timeline-list">
+                    {AWARD_MILESTONES.map((award, idx) => {
+                      const isSelected = idx === activeAwardIdx;
+                      return (
+                        <button
+                          key={award.year}
+                          type="button"
+                          role="tab"
+                          aria-selected={isSelected}
+                          className={`achv__year-btn ${isSelected ? 'achv__year-btn--active' : ''}`}
+                          onClick={() => setActiveAwardIdx(idx)}
+                        >
+                          <span className="achv__year-dot" aria-hidden="true" />
+                          <span className="achv__year-num">{award.year}</span>
+                          <span className="achv__year-title">{award.title}</span>
+                          <span className="achv__year-arrow" aria-hidden="true">
+                            →
+                          </span>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
-                <div className="achievements-row-3">
-                  <div className="stat-card">
-                    <p className="stat-card__value">2021</p>
-                    <p className="stat-card__label">Sustainable Design Award (USGBC)</p>
+                <div
+                  key={activeAward.year}
+                  className="achv__spotlight"
+                  role="tabpanel"
+                  aria-label={`${activeAward.year} ${activeAward.title}`}
+                >
+                  <div className="achv__spotlight-top">
+                    <span className="achv__award-pill">
+                      <Award size={14} strokeWidth={ICON_STROKE} aria-hidden="true" />
+                      <span>{activeAward.badge}</span>
+                    </span>
+
+                    <div className="achv__spotlight-nav">
+                      <button
+                        type="button"
+                        className="achv__nav-orb"
+                        onClick={() =>
+                          setActiveAwardIdx(
+                            (prev) => (prev - 1 + AWARD_MILESTONES.length) % AWARD_MILESTONES.length
+                          )
+                        }
+                        aria-label="Previous award"
+                      >
+                        <ArrowLeft size={15} strokeWidth={ICON_STROKE} aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        className="achv__nav-orb"
+                        onClick={() =>
+                          setActiveAwardIdx((prev) => (prev + 1) % AWARD_MILESTONES.length)
+                        }
+                        aria-label="Next award"
+                      >
+                        <ArrowRight size={15} strokeWidth={ICON_STROKE} aria-hidden="true" />
+                      </button>
+                    </div>
                   </div>
-                  <div className="stat-card">
-                    <p className="stat-card__value">2020</p>
-                    <p className="stat-card__label">National Builder of the Year</p>
+
+                  <div className="achv__spotlight-body">
+                    <span className="achv__spotlight-year">{activeAward.year}</span>
+                    <h3 className="achv__spotlight-title">{activeAward.title}</h3>
+                    <p className="achv__spotlight-summary">{activeAward.summary}</p>
                   </div>
-                  <div className="stat-card">
-                    <p className="stat-card__value">2022</p>
-                    <p className="stat-card__label">Top 50 Fastest-Growing Firms</p>
+
+                  <div className="achv__spotlight-foot">
+                    <div className="achv__spotlight-issuer">
+                      <span className="achv__spotlight-foot-kicker">Awarded By</span>
+                      <span className="achv__spotlight-foot-val">{activeAward.issuer}</span>
+                    </div>
+                    <span className="achv__spotlight-chip">{activeAward.highlight}</span>
                   </div>
                 </div>
               </div>
@@ -313,9 +486,7 @@ export const AboutPage: React.FC<{ onNotify?: (msg: string) => void }> = ({ onNo
                     onClick={() => setTeamSlide((s) => (s === 0 ? 2 : s - 1))}
                     aria-label="Previous team members"
                   >
-                    <span className="slider-arrow-icon slider-arrow-icon--prev">
-                      <img className="svg-fit" src={ASSETS.arrowPrev} alt="" />
-                    </span>
+                    <ArrowLeft size={16} strokeWidth={ICON_STROKE} aria-hidden="true" />
                   </button>
                   <button
                     type="button"
@@ -323,9 +494,7 @@ export const AboutPage: React.FC<{ onNotify?: (msg: string) => void }> = ({ onNo
                     onClick={() => setTeamSlide((s) => (s + 1) % 3)}
                     aria-label="Next team members"
                   >
-                    <span className="slider-arrow-icon">
-                      <img className="svg-fit" src={ASSETS.arrowNext} alt="" />
-                    </span>
+                    <ArrowRight size={16} strokeWidth={ICON_STROKE} aria-hidden="true" />
                   </button>
                 </div>
               </div>

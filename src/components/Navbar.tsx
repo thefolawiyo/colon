@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { Menu, X } from 'lucide-react';
 import { ColonLogo } from './ColonLogo';
+import { ICON_STROKE } from './Icons';
 
 const NAV_ITEMS = [
   { label: 'Home', to: '/', matchPrefix: '/' },
@@ -97,30 +99,11 @@ export const Navbar: React.FC = () => {
           aria-expanded={mobileOpen}
           aria-label="Toggle navigation menu"
         >
-          <svg
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            {mobileOpen ? (
-              <>
-                <path d="M18 6 6 18" />
-                <path d="m6 6 12 12" />
-              </>
-            ) : (
-              <>
-                <path d="M4 6h16" />
-                <path d="M4 12h16" />
-                <path d="M4 18h16" />
-              </>
-            )}
-          </svg>
+          {mobileOpen ? (
+            <X size={22} strokeWidth={ICON_STROKE} aria-hidden="true" />
+          ) : (
+            <Menu size={22} strokeWidth={ICON_STROKE} aria-hidden="true" />
+          )}
         </button>
       </div>
 

@@ -1,6 +1,17 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import {
+  MapPin,
+  Calendar,
+  Star,
+  Play,
+  Pause,
+  ArrowLeft,
+  ArrowRight,
+  Plus,
+} from 'lucide-react';
 import { PropertyCinemaReel } from './PropertyCinemaReel';
+import { ICON_STROKE } from './Icons';
 import {
   ASSETS,
   PropertyItem,
@@ -69,7 +80,7 @@ export const PropertyCard: React.FC<{ property: PropertyItem; linkTo?: string }>
         <div className="property-card__footer">
           <div className="property-card__location">
             <span className="property-card__pin">
-              <img className="svg-fit" src={ASSETS.locationPin} alt="" />
+              <MapPin size={15} strokeWidth={ICON_STROKE} aria-hidden="true" />
             </span>
             <span className="property-card__loc-text">{property.location}</span>
           </div>
@@ -162,7 +173,7 @@ export const BlogCard: React.FC<{
         <div className="blog-card__footer">
           <div className="blog-card__date">
             <span className="blog-card__cal">
-              <img className="svg-fit" src={ASSETS.calendarSmall} alt="" />
+              <Calendar size={15} strokeWidth={ICON_STROKE} aria-hidden="true" />
             </span>
             <span className="blog-card__date-text">{post.date}</span>
           </div>
@@ -202,72 +213,350 @@ export const TeamCard: React.FC<{ member: TeamMemberItem }> = ({ member }) => {
   );
 };
 
+const TESTIMONIAL_DURATION_MS = 6500;
+
 export const TestimonialsSection: React.FC<{ id?: string; island?: boolean }> = ({
   id = 'testimonials',
   island = true,
 }) => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState<'next' | 'prev'>('next');
+  const [isPaused, setIsPaused] = useState(false);
+  const [isHoverPaused, setIsHoverPaused] = useState(false);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50 });
+  const touchStartX = useRef<number | null>(null);
+
+  const total = TESTIMONIALS.length;
+  const active = TESTIMONIALS[activeIndex];
+  const effectivelyPaused = isPaused || isHoverPaused;
+
+  const goTo = useCallback(
+    (nextIdx: number, dir?: 'next' | 'prev') => {
+      const normalized = ((nextIdx % total) + total) % total;
+      if (normalized === activeIndex) return;
+      setDirection(dir ?? (normalized > activeIndex ? 'next' : 'prev'));
+      setActiveIndex(normalized);
+    },
+    [activeIndex, total]
+  );
+
+  const handleNext = useCallback(() => {
+    setDirection('next');
+    setActiveIndex((prev) => (prev + 1) % total);
+  }, [total]);
+
+  const handlePrev = useCallback(() => {
+    setDirection('prev');
+    setActiveIndex((prev) => (prev - 1 + total) % total);
+  }, [total]);
+
+  useEffect(() => {
+    if (effectivelyPaused) return;
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    const timer = window.setTimeout(handleNext, TESTIMONIAL_DURATION_MS);
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, effectivelyPaused, handleNext]);
+
+  const handlePortraitMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    setTilt({
+      rx: (0.5 - py) * 7,
+      ry: (px - 0.5) * 7,
+      gx: px * 100,
+      gy: py * 100,
+    });
+  };
+
+  const resetTilt = () => setTilt({ rx: 0, ry: 0, gx: 50, gy: 50 });
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      handleNext();
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      handlePrev();
+    }
+  };
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const delta = endX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(delta) > 42) {
+      if (delta < 0) handleNext();
+      else handlePrev();
+    }
+  };
+
   const content = (
-    <div className="main-container testimonials-sec__inner">
-      <div className="testimonials-sec__header">
-        <span className="eyebrow-badge">Client Stories</span>
-        <h2 className="testimonials-sec__title">What our clients say</h2>
-        <p className="testimonials-sec__sub">
-          At Colon, we’re not just building structures — we’re building generational landmarks and
-          lasting partnerships with homeowners and executives across America, Africa, the UK, and
-          Canada.
-        </p>
-        <div className="ratings-badge">
-          <div className="ratings-badge__avatars">
-            <img
-              className="ratings-badge__avatar"
-              src={ASSETS.ratingAvatar1}
-              alt="Client in San Francisco, USA"
-            />
-            <img
-              className="ratings-badge__avatar"
-              src={ASSETS.ratingAvatar2}
-              alt="Client in London, UK"
-            />
-            <img
-              className="ratings-badge__avatar"
-              src={ASSETS.ratingAvatar3}
-              alt="Client in Ikoyi, Lagos"
-            />
-            <img
-              className="ratings-badge__avatar"
-              src={ASSETS.ratingAvatar4}
-              alt="Client in Toronto, Canada"
-            />
+    <div
+      className="main-container tstage"
+      onMouseEnter={() => setIsHoverPaused(true)}
+      onMouseLeave={() => setIsHoverPaused(false)}
+      onKeyDown={handleKeyDown}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      tabIndex={0}
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Client testimonials"
+    >
+      {/* Top Editorial Header Row */}
+      <div className="tstage__header">
+        <div className="tstage__header-left">
+          <span className="eyebrow-badge">Client Stories</span>
+          <h2 className="testimonials-sec__title">What our clients say</h2>
+          <p className="tstage__sub">
+            Generational residences and commercial landmarks crafted with homeowners and executives
+            across America, Africa, the UK, and Canada.
+          </p>
+        </div>
+
+        <div className="tstage__header-right">
+          <div className="ratings-badge tstage__rating-pill">
+            <div className="ratings-badge__avatars">
+              <img
+                className="ratings-badge__avatar"
+                src={ASSETS.ratingAvatar1}
+                alt="Client in San Francisco, USA"
+              />
+              <img
+                className="ratings-badge__avatar"
+                src={ASSETS.ratingAvatar2}
+                alt="Client in London, UK"
+              />
+              <img
+                className="ratings-badge__avatar"
+                src={ASSETS.ratingAvatar3}
+                alt="Client in Ikoyi, Lagos"
+              />
+              <img
+                className="ratings-badge__avatar"
+                src={ASSETS.ratingAvatar4}
+                alt="Client in Toronto, Canada"
+              />
+            </div>
+            <div className="ratings-badge__info">
+              <span
+                className="ratings-badge__stars"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 2, color: 'var(--color-accent)' }}
+                aria-label="4.9 out of 5 stars"
+              >
+                {[0, 1, 2, 3, 4].map((s) => (
+                  <Star
+                    key={s}
+                    size={14}
+                    strokeWidth={ICON_STROKE}
+                    fill="currentColor"
+                    aria-hidden="true"
+                  />
+                ))}
+              </span>
+              <span className="ratings-badge__label">4.9/5 · Global Client Rating</span>
+            </div>
           </div>
-          <div className="ratings-badge__info">
-            <span className="ratings-badge__stars">
-              <img className="svg-fit" src={ASSETS.starsLarge} alt="4.9 out of 5 stars" />
+
+          <div className="tstage__controls">
+            <span className="tstage__counter" aria-live="polite">
+              <span className="tstage__counter-cur">0{activeIndex + 1}</span>
+              <span className="tstage__counter-sep">/</span>
+              <span className="tstage__counter-tot">0{total}</span>
             </span>
-            <span className="ratings-badge__label">
-              4.9/5 Rated Across the US, Africa, UK &amp; Canada
-            </span>
+
+            <button
+              type="button"
+              className="tstage__ctrl-btn"
+              onClick={() => setIsPaused((p) => !p)}
+              aria-label={isPaused ? 'Resume automatic rotation' : 'Pause automatic rotation'}
+              title={isPaused ? 'Resume autoplay' : 'Pause autoplay'}
+            >
+              {isPaused ? (
+                <Play size={15} strokeWidth={ICON_STROKE} aria-hidden="true" />
+              ) : (
+                <Pause size={15} strokeWidth={ICON_STROKE} aria-hidden="true" />
+              )}
+            </button>
+
+            <button
+              type="button"
+              className="tstage__ctrl-btn"
+              onClick={handlePrev}
+              aria-label="Previous testimonial"
+            >
+              <ArrowLeft size={16} strokeWidth={ICON_STROKE} aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              className="tstage__ctrl-btn tstage__ctrl-btn--primary"
+              onClick={handleNext}
+              aria-label="Next testimonial"
+            >
+              <ArrowRight size={16} strokeWidth={ICON_STROKE} aria-hidden="true" />
+            </button>
           </div>
         </div>
       </div>
 
-      <div className="testimonials-grid">
-        {TESTIMONIALS.map((t) => (
-          <article key={t.id} className="testimonial-card">
-            <div className="testimonial-card__top">
-              <img className="testimonial-card__photo" src={t.image} alt={t.author} />
-              <div className="testimonial-card__content">
-                <p className="testimonial-card__quote">{t.quote}</p>
-              </div>
-            </div>
-            <div className="testimonial-card__ledger-foot">
-              <span className="testimonial-card__name">
-                <span className="card-accent-dot" aria-hidden="true" />
-                <span>{t.author}</span>
+      {/* Main Split Editorial Stage */}
+      <div className="tstage__spotlight">
+        {/* Left: Interactive 3D Portrait & Project Dossier */}
+        <div
+          className="tstage__portrait-card"
+          onMouseMove={handlePortraitMove}
+          onMouseLeave={resetTilt}
+          style={
+            {
+              '--rx': `${tilt.rx}deg`,
+              '--ry': `${tilt.ry}deg`,
+              '--gx': `${tilt.gx}%`,
+              '--gy': `${tilt.gy}%`,
+            } as React.CSSProperties
+          }
+        >
+          <div className="tstage__portrait-media">
+            {TESTIMONIALS.map((item, idx) => (
+              <img
+                key={item.id}
+                className={`tstage__portrait-img ${
+                  idx === activeIndex ? 'tstage__portrait-img--active' : ''
+                }`}
+                src={item.image}
+                alt={item.author}
+              />
+            ))}
+            <div className="tstage__portrait-scrim" aria-hidden="true" />
+            <div className="tstage__portrait-sheen" aria-hidden="true" />
+          </div>
+
+          <div
+            key={`meta-${active.id}`}
+            className={`tstage__portrait-glass tstage__anim--${direction}`}
+          >
+            <div className="tstage__portrait-glass-top">
+              <span className="tstage__live-chip">
+                <span className="tstage__live-dot" aria-hidden="true" />
+                <span>{active.highlight || 'Verified Client'}</span>
               </span>
-              <span className="testimonial-card__role">{t.role}</span>
+              {active.year && <span className="tstage__year-chip">{active.year}</span>}
             </div>
-          </article>
-        ))}
+            <div className="tstage__portrait-glass-foot">
+              <p className="tstage__project-label">{active.project || 'Colon Residence'}</p>
+              <p className="tstage__project-loc">{active.location || active.role}</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Right: Animated Pull-Quote Canvas */}
+        <div className="tstage__quote-panel">
+          <div className="tstage__quote-top">
+            <div className="tstage__stars" key={`stars-${active.id}`} aria-label="5 out of 5 stars">
+              {[0, 1, 2, 3, 4].map((star) => (
+                <Star
+                  key={star}
+                  className="tstage__star"
+                  style={{ animationDelay: `${star * 55}ms` }}
+                  size={16}
+                  strokeWidth={ICON_STROKE}
+                  fill="currentColor"
+                  aria-hidden="true"
+                />
+              ))}
+              <span className="tstage__verified-tag">Verified Handover</span>
+            </div>
+
+            <span className="tstage__quote-mark" aria-hidden="true">
+              “
+            </span>
+          </div>
+
+          <div
+            key={`quote-${active.id}`}
+            className={`tstage__quote-body tstage__anim--${direction}`}
+          >
+            <blockquote className="tstage__blockquote">
+              {active.quote.replace(/^"|"$/g, '')}
+            </blockquote>
+          </div>
+
+          <div
+            key={`author-${active.id}`}
+            className={`tstage__author-row tstage__anim--${direction}`}
+          >
+            <div className="tstage__author-meta">
+              <p className="tstage__author-name">
+                <span className="card-accent-dot" aria-hidden="true" />
+                <span>{active.author}</span>
+              </p>
+              <p className="tstage__author-role">
+                {active.role}
+                {active.location ? ` · ${active.location}` : ''}
+              </p>
+            </div>
+
+            {active.projectSlug && (
+              <Link
+                to={`/project-details?project=${encodeURIComponent(active.projectSlug)}`}
+                className="tstage__project-cta"
+              >
+                <span>View {active.project}</span>
+                <span className="tstage__project-cta-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </Link>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Interactive 4-Client Selector Dock */}
+      <div className="tstage__dock" role="tablist" aria-label="Choose client story">
+        {TESTIMONIALS.map((item, idx) => {
+          const isActive = idx === activeIndex;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              className={`tstage__dock-item ${isActive ? 'tstage__dock-item--active' : ''}`}
+              onClick={() => goTo(idx)}
+            >
+              <span className="tstage__dock-progress" aria-hidden="true">
+                {isActive && (
+                  <span
+                    key={`bar-${activeIndex}`}
+                    className={`tstage__dock-progress-fill ${
+                      effectivelyPaused ? 'tstage__dock-progress-fill--paused' : ''
+                    }`}
+                    style={{ animationDuration: `${TESTIMONIAL_DURATION_MS}ms` }}
+                  />
+                )}
+              </span>
+
+              <div className="tstage__dock-inner">
+                <img className="tstage__dock-avatar" src={item.image} alt="" />
+                <div className="tstage__dock-text">
+                  <span className="tstage__dock-name">{item.author}</span>
+                  <span className="tstage__dock-loc">{item.location || item.role}</span>
+                </div>
+                <span className="tstage__dock-index" aria-hidden="true">
+                  0{idx + 1}
+                </span>
+              </div>
+            </button>
+          );
+        })}
       </div>
     </div>
   );
@@ -315,18 +604,7 @@ export const FaqSection: React.FC<{ compactBottom?: boolean; island?: boolean }>
               >
                 <h3 className="faq-item__q">{item.question}</h3>
                 <span className="faq-item__toggle-orb" aria-hidden="true">
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                  >
-                    <path d="M12 5v14" />
-                    <path d="M5 12h14" />
-                  </svg>
+                  <Plus size={16} strokeWidth={ICON_STROKE} aria-hidden="true" />
                 </span>
               </button>
               <div className="faq-item__panel">

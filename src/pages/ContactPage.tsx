@@ -1,4 +1,6 @@
 import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { ICON_STROKE, FacebookIcon, TwitterIcon, LinkedinIcon } from '../components/Icons';
 import { BgElements } from '../components/BgElements';
 import { Navbar } from '../components/Navbar';
 import { CtaBanner } from '../components/CtaBanner';
@@ -80,18 +82,7 @@ export const ContactPage: React.FC<{ onNotify?: (msg: string) => void }> = ({ on
                   className="hero-glass-widget__orb"
                   aria-label="Email hello@colon.studio"
                 >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M7 17 17 7" />
-                    <path d="M7 7h10v10" />
-                  </svg>
+                  <ArrowUpRight size={20} strokeWidth={ICON_STROKE} aria-hidden="true" />
                 </a>
               </div>
 
@@ -173,9 +164,7 @@ export const ContactPage: React.FC<{ onNotify?: (msg: string) => void }> = ({ on
                     className="contact-social-btn"
                     aria-label="Facebook"
                   >
-                    <span style={{ width: 20, height: 20, position: 'relative' }}>
-                      <img className="svg-fit" src={ASSETS.contactFb} alt="" />
-                    </span>
+                    <FacebookIcon size={18} strokeWidth={ICON_STROKE} />
                   </a>
                   <a
                     href="#x"
@@ -186,9 +175,7 @@ export const ContactPage: React.FC<{ onNotify?: (msg: string) => void }> = ({ on
                     className="contact-social-btn"
                     aria-label="X (Twitter)"
                   >
-                    <span style={{ width: 20, height: 20, position: 'relative' }}>
-                      <img className="svg-fit" src={ASSETS.contactX} alt="" />
-                    </span>
+                    <TwitterIcon size={18} strokeWidth={ICON_STROKE} />
                   </a>
                   <a
                     href="#linkedin"
@@ -199,9 +186,7 @@ export const ContactPage: React.FC<{ onNotify?: (msg: string) => void }> = ({ on
                     className="contact-social-btn"
                     aria-label="LinkedIn"
                   >
-                    <span style={{ width: 20, height: 20, position: 'relative' }}>
-                      <img className="svg-fit" src={ASSETS.contactIn} alt="" />
-                    </span>
+                    <LinkedinIcon size={18} strokeWidth={ICON_STROKE} />
                   </a>
                 </div>
               </div>

@@ -1,5 +1,28 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import {
+  LayoutPanelTop,
+  Building2,
+  Sparkles,
+  Trees,
+  Sun,
+  Layers,
+  ShieldCheck,
+  Box,
+  LayoutGrid,
+  Grid2x2,
+  Clapperboard,
+  Waves,
+  Dumbbell,
+  CircleParking,
+  Lock,
+  Users,
+  Sprout,
+  Route,
+  ArrowUpRight,
+  ArrowLeft,
+} from 'lucide-react';
+import { ICON_STROKE } from '../components/Icons';
 import { BgElements } from '../components/BgElements';
 import { Navbar } from '../components/Navbar';
 import { CtaBanner } from '../components/CtaBanner';
@@ -17,6 +40,262 @@ const AMENITY_ITEMS = [
   { label: 'Gated community', anchorId: 'amenities' },
 ];
 
+type DossierTabId = 'planning' | 'architecture' | 'amenities' | 'community';
+
+interface SpecItem {
+  id: string;
+  title: string;
+  desc: string;
+  icon: React.ReactNode;
+}
+
+const DOSSIER_TABS: Array<{ id: DossierTabId; label: string; icon: React.ReactNode }> = [
+  {
+    id: 'planning',
+    label: 'Planning',
+    icon: <LayoutPanelTop size={16} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+  {
+    id: 'architecture',
+    label: 'Architecture',
+    icon: <Building2 size={16} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+  {
+    id: 'amenities',
+    label: 'Amenities',
+    icon: <Sparkles size={16} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+  {
+    id: 'community',
+    label: 'Community',
+    icon: <Trees size={16} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+];
+
+const PLANNING_SPECS: SpecItem[] = [
+  {
+    id: 'solar',
+    title: 'Site & Solar Analysis',
+    desc: 'Orientation studies calibrated to maximize natural daylight and passive cross-breezes.',
+    icon: <Sun size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+  {
+    id: 'engineering',
+    title: 'Integrated Engineering',
+    desc: 'Architects and civil engineers aligned from initial masterplan through structural completion.',
+    icon: <Layers size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+  {
+    id: 'longevity',
+    title: 'Built for Longevity',
+    desc: 'High-efficiency thermal envelopes and structural assemblies engineered for generations.',
+    icon: <ShieldCheck size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+];
+
+const ARCHITECTURE_SPECS: SpecItem[] = [
+  {
+    id: 'volumes',
+    title: 'Minimalist Volumes',
+    desc: 'Clean geometric proportions designed to sit naturally within the surrounding neighborhood.',
+    icon: <Box size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+  {
+    id: 'materiality',
+    title: 'Warm Natural Stone',
+    desc: 'Honed limestone, cedar, and architectural bronze finishes that patina gracefully over time.',
+    icon: <LayoutGrid size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+  {
+    id: 'glazing',
+    title: 'Expansive Glazing',
+    desc: 'Floor-to-ceiling thermal glass linking indoor living spaces to cross-ventilated terraces.',
+    icon: <Grid2x2 size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+];
+
+const AMENITY_SPECS: SpecItem[] = [
+  {
+    id: 'cinema',
+    title: 'Private Screening Room',
+    desc: 'Acoustic architectural treatment with tiered luxury cinema seating.',
+    icon: <Clapperboard size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+  {
+    id: 'pool',
+    title: 'Heated Indoor Lap Pool',
+    desc: 'Beneath a retractable glass atrium for comfortable year-round swimming.',
+    icon: <Waves size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+  {
+    id: 'wellness',
+    title: 'Wellness & Strength Studio',
+    desc: 'Private fitness sanctuary equipped with dedicated personal training suites.',
+    icon: <Dumbbell size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+  {
+    id: 'parking',
+    title: 'Climate-Controlled Parking',
+    desc: 'Subterranean resident bays with direct private elevator access.',
+    icon: <CircleParking size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+  {
+    id: 'security',
+    title: '24/7 Concierge & Security',
+    desc: 'Discreet perimeter access control and hospitality-grade resident support.',
+    icon: <Lock size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+];
+
+const COMMUNITY_SPECS: SpecItem[] = [
+  {
+    id: 'pavilion',
+    title: 'Shared Club Pavilions',
+    desc: 'Sunlit architectural lounges crafted for neighbor gatherings and private hosting.',
+    icon: <Users size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+  {
+    id: 'gardens',
+    title: 'Native Botanical Gardens',
+    desc: 'Lush landscaped courtyards bringing biophilic calm to everyday living.',
+    icon: <Sprout size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+  {
+    id: 'trails',
+    title: 'Interconnected Trails',
+    desc: 'Tree-canopied pedestrian paths linking residences, pocket parks, and cafés.',
+    icon: <Route size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+];
+
+type DossierTabId = 'planning' | 'architecture' | 'amenities' | 'community';
+
+interface SpecItem {
+  id: string;
+  title: string;
+  desc: string;
+  icon: React.ReactNode;
+}
+
+const DOSSIER_TABS: Array<{ id: DossierTabId; label: string; icon: React.ReactNode }> = [
+  {
+    id: 'planning',
+    label: 'Planning',
+    icon: <LayoutPanelTop size={16} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+  {
+    id: 'architecture',
+    label: 'Architecture',
+    icon: <Building2 size={16} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+  {
+    id: 'amenities',
+    label: 'Amenities',
+    icon: <Sparkles size={16} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+  {
+    id: 'community',
+    label: 'Community',
+    icon: <Trees size={16} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+];
+
+const PLANNING_SPECS: SpecItem[] = [
+  {
+    id: 'solar',
+    title: 'Site & Solar Analysis',
+    desc: 'Orientation studies calibrated to maximize natural daylight and passive cross-breezes.',
+    icon: <Sun size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+  {
+    id: 'engineering',
+    title: 'Integrated Engineering',
+    desc: 'Architects and civil engineers aligned from initial masterplan through structural completion.',
+    icon: <Layers size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+  {
+    id: 'longevity',
+    title: 'Built for Longevity',
+    desc: 'High-efficiency thermal envelopes and structural assemblies engineered for generations.',
+    icon: <ShieldCheck size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+];
+
+const ARCHITECTURE_SPECS: SpecItem[] = [
+  {
+    id: 'volumes',
+    title: 'Minimalist Volumes',
+    desc: 'Clean geometric proportions designed to sit naturally within the surrounding neighborhood.',
+    icon: <Box size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+  {
+    id: 'materiality',
+    title: 'Warm Natural Stone',
+    desc: 'Honed limestone, cedar, and architectural bronze finishes that patina gracefully over time.',
+    icon: <LayoutGrid size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+  {
+    id: 'glazing',
+    title: 'Expansive Glazing',
+    desc: 'Floor-to-ceiling thermal glass linking indoor living spaces to cross-ventilated terraces.',
+    icon: <Grid2x2 size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+];
+
+const AMENITY_SPECS: SpecItem[] = [
+  {
+    id: 'cinema',
+    title: 'Private Screening Room',
+    desc: 'Acoustic architectural treatment with tiered luxury cinema seating.',
+    icon: <Clapperboard size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+  {
+    id: 'pool',
+    title: 'Heated Indoor Lap Pool',
+    desc: 'Beneath a retractable glass atrium for comfortable year-round swimming.',
+    icon: <Waves size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+  {
+    id: 'wellness',
+    title: 'Wellness & Strength Studio',
+    desc: 'Private fitness sanctuary equipped with dedicated personal training suites.',
+    icon: <Dumbbell size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+  {
+    id: 'parking',
+    title: 'Climate-Controlled Parking',
+    desc: 'Subterranean resident bays with direct private elevator access.',
+    icon: <CircleParking size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+  {
+    id: 'security',
+    title: '24/7 Concierge & Security',
+    desc: 'Discreet perimeter access control and hospitality-grade resident support.',
+    icon: <Lock size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+];
+
+const COMMUNITY_SPECS: SpecItem[] = [
+  {
+    id: 'pavilion',
+    title: 'Shared Club Pavilions',
+    desc: 'Sunlit architectural lounges crafted for neighbor gatherings and private hosting.',
+    icon: <Users size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+  {
+    id: 'gardens',
+    title: 'Native Botanical Gardens',
+    desc: 'Lush landscaped courtyards bringing biophilic calm to everyday living.',
+    icon: <Sprout size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+  {
+    id: 'trails',
+    title: 'Interconnected Trails',
+    desc: 'Tree-canopied pedestrian paths linking residences, pocket parks, and cafés.',
+    icon: <Route size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />,
+  },
+];
+
 export const ProjectDetailsPage: React.FC<{ onNotify?: (msg: string) => void }> = ({
   onNotify,
 }) => {
@@ -24,10 +303,26 @@ export const ProjectDetailsPage: React.FC<{ onNotify?: (msg: string) => void }> 
   const slug = searchParams.get('project');
   const selected = (slug ? PROPERTIES.find((p) => p.slug === slug) : undefined) || PROPERTIES[0];
   const [angleIdx, setAngleIdx] = useState(0);
+  const [activeTab, setActiveTab] = useState<DossierTabId>('planning');
+  const [archPhotoIdx, setArchPhotoIdx] = useState(0);
+  const [amenityPhotoIdx, setAmenityPhotoIdx] = useState(0);
 
   useEffect(() => {
     setAngleIdx(0);
+    setArchPhotoIdx(0);
+    setAmenityPhotoIdx(0);
   }, [selected.slug]);
+
+  useEffect(() => {
+    const syncHash = () => {
+      if (window.location.hash === '#amenities') {
+        setActiveTab('amenities');
+      }
+    };
+    syncHash();
+    window.addEventListener('hashchange', syncHash);
+    return () => window.removeEventListener('hashchange', syncHash);
+  }, []);
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -42,6 +337,16 @@ export const ProjectDetailsPage: React.FC<{ onNotify?: (msg: string) => void }> 
   const relatedProjects = PROPERTIES.filter((p) => p.slug !== selected.slug).slice(0, 3);
   const designImgLeft = selected.angles[1]?.src || ASSETS.detailDesign1;
   const designImgRight = selected.angles[2]?.src || ASSETS.detailDesign2;
+  const archPhotos = [
+    { src: designImgLeft, label: selected.angles[1]?.label || 'Architectural Terrace' },
+    { src: designImgRight, label: selected.angles[2]?.label || 'Interior Architecture' },
+  ];
+  const amenityPhotos = [
+    { src: ASSETS.detailAmenity1, label: 'Private Screening Room' },
+    { src: ASSETS.detailAmenity2, label: 'Tiered Acoustic Seating' },
+  ];
+  const currentTabIdx = DOSSIER_TABS.findIndex((t) => t.id === activeTab);
+  const nextTab = DOSSIER_TABS[(currentTabIdx + 1) % DOSSIER_TABS.length];
 
   return (
     <div className="page-shell">
@@ -80,7 +385,11 @@ export const ProjectDetailsPage: React.FC<{ onNotify?: (msg: string) => void }> 
                 <Link to="/contact" className="btn-orange">
                   Schedule a Private Tour
                 </Link>
-                <a href="#amenities" className="btn-glass-dark">
+                <a
+                  href="#amenities"
+                  className="btn-glass-dark"
+                  onClick={() => setActiveTab('amenities')}
+                >
                   Explore Amenities
                 </a>
               </div>
@@ -115,18 +424,7 @@ export const ProjectDetailsPage: React.FC<{ onNotify?: (msg: string) => void }> 
                   className="hero-glass-widget__orb"
                   aria-label="Inquire about this property"
                 >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M7 17 17 7" />
-                    <path d="M7 7h10v10" />
-                  </svg>
+                  <ArrowUpRight size={20} strokeWidth={ICON_STROKE} aria-hidden="true" />
                 </Link>
               </div>
 
@@ -181,89 +479,241 @@ export const ProjectDetailsPage: React.FC<{ onNotify?: (msg: string) => void }> 
         </section>
 
         {/* 2. Main Case Study + Sticky Glass Sidebar */}
-        <section className="section-block">
+        <section id="amenities" className="section-block">
           <div className="main-container detail-main-sec">
-            <div className="detail-article-card glass">
-              <div className="detail-article">
-                <h2 className="detail-article__h2">Planning and Development</h2>
-                <p className="detail-article__p">
-                  The planning and development of {title} began with comprehensive site analysis,
-                  solar orientation studies, and close collaboration between Colon’s architects and
-                  civil engineers. From initial masterplan to structural completion, every detail
-                  was calibrated for longevity.
-                </p>
-                <img
-                  className="detail-img-wide-430"
-                  src={ASSETS.detailPlanImg}
-                  alt="Architectural 3D floorplan"
-                />
+            <div className="detail-article-card glass pdos">
+              {/* Top Architectural Dossier Tab Bar */}
+              <div className="pdos__tabs" role="tablist" aria-label="Project details sections">
+                {DOSSIER_TABS.map((tab) => {
+                  const isActive = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      className={`pdos__tab ${isActive ? 'pdos__tab--active' : ''}`}
+                      onClick={() => setActiveTab(tab.id)}
+                    >
+                      <span className="pdos__tab-icon">{tab.icon}</span>
+                      <span>{tab.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
 
-                <h2 className="detail-article__h2">Design and Architecture</h2>
-                <p className="detail-article__p">
-                  Inspired by contemporary minimalism, each residence pairs clean geometric volumes
-                  with warm natural stone, expansive glazing, and cross-ventilated floorplates.
-                </p>
-                <div className="detail-img-pair">
-                  <img
-                    className="detail-img-pair__left-486"
-                    src={designImgLeft}
-                    alt={`${title} — ${selected.angles[1]?.label || 'Architectural Terrace'}`}
-                  />
-                  <img
-                    className="detail-img-pair__flex"
-                    src={designImgRight}
-                    alt={`${title} — ${selected.angles[2]?.label || 'Interior Architecture'}`}
-                  />
+              {/* Active Tab Panel */}
+              <div key={activeTab} className="pdos__panel" role="tabpanel">
+                {activeTab === 'planning' && (
+                  <>
+                    <div className="pdos__head">
+                      <span className="pdos__kicker">
+                        <span className="card-accent-dot" aria-hidden="true" />
+                        <span>01 · Masterplan &amp; Engineering</span>
+                      </span>
+                      <h2 className="pdos__title">Planning &amp; Development</h2>
+                      <p className="pdos__lead">
+                        Every phase of {title} — from solar orientation studies to structural
+                        handover — was calibrated for generational performance.
+                      </p>
+                    </div>
+
+                    <div className="pdos__media-frame">
+                      <img
+                        className="pdos__media-img"
+                        src={ASSETS.detailPlanImg}
+                        alt="Architectural 3D floorplan"
+                      />
+                      <span className="pdos__media-pill">3D Architectural Floorplan</span>
+                    </div>
+
+                    <div className="pdos__specs">
+                      {PLANNING_SPECS.map((item) => (
+                        <div key={item.id} className="pdos__spec-card">
+                          <span className="pdos__spec-icon">{item.icon}</span>
+                          <div className="pdos__spec-text">
+                            <h3 className="pdos__spec-title">{item.title}</h3>
+                            <p className="pdos__spec-desc">{item.desc}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                )}
+
+                {activeTab === 'architecture' && (
+                  <>
+                    <div className="pdos__head">
+                      <span className="pdos__kicker">
+                        <span className="card-accent-dot" aria-hidden="true" />
+                        <span>02 · Form &amp; Materiality</span>
+                      </span>
+                      <h2 className="pdos__title">Design &amp; Architecture</h2>
+                      <p className="pdos__lead">
+                        Contemporary minimalism paired with warm natural stone, expansive thermal
+                        glazing, and naturally cross-ventilated floorplates.
+                      </p>
+                    </div>
+
+                    <div className="pdos__gallery">
+                      <div className="pdos__media-frame">
+                        <img
+                          key={archPhotos[archPhotoIdx].src}
+                          className="pdos__media-img pdos__media-img--fade"
+                          src={archPhotos[archPhotoIdx].src}
+                          alt={`${title} — ${archPhotos[archPhotoIdx].label}`}
+                        />
+                        <span className="pdos__media-pill">{archPhotos[archPhotoIdx].label}</span>
+                      </div>
+
+                      <div className="pdos__thumbs" role="group" aria-label="Architecture views">
+                        {archPhotos.map((photo, idx) => (
+                          <button
+                            key={photo.label}
+                            type="button"
+                            className={`pdos__thumb ${
+                              archPhotoIdx === idx ? 'pdos__thumb--active' : ''
+                            }`}
+                            onClick={() => setArchPhotoIdx(idx)}
+                          >
+                            <img src={photo.src} alt="" />
+                            <span>{photo.label}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="pdos__specs">
+                      {ARCHITECTURE_SPECS.map((item) => (
+                        <div key={item.id} className="pdos__spec-card">
+                          <span className="pdos__spec-icon">{item.icon}</span>
+                          <div className="pdos__spec-text">
+                            <h3 className="pdos__spec-title">{item.title}</h3>
+                            <p className="pdos__spec-desc">{item.desc}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                )}
+
+                {activeTab === 'amenities' && (
+                  <>
+                    <div className="pdos__head">
+                      <span className="pdos__kicker">
+                        <span className="card-accent-dot" aria-hidden="true" />
+                        <span>03 · Private Resident Suite</span>
+                      </span>
+                      <h2 className="pdos__title">Curated Amenities</h2>
+                      <p className="pdos__lead">
+                        A private collection of wellness, entertainment, and hospitality-grade
+                        services designed around effortless daily living.
+                      </p>
+                    </div>
+
+                    <div className="pdos__specs pdos__specs--2col">
+                      {AMENITY_SPECS.map((item) => (
+                        <div key={item.id} className="pdos__spec-card">
+                          <span className="pdos__spec-icon">{item.icon}</span>
+                          <div className="pdos__spec-text">
+                            <h3 className="pdos__spec-title">{item.title}</h3>
+                            <p className="pdos__spec-desc">{item.desc}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="pdos__gallery">
+                      <div className="pdos__media-frame">
+                        <img
+                          key={amenityPhotos[amenityPhotoIdx].src}
+                          className="pdos__media-img pdos__media-img--fade"
+                          src={amenityPhotos[amenityPhotoIdx].src}
+                          alt={amenityPhotos[amenityPhotoIdx].label}
+                        />
+                        <span className="pdos__media-pill">
+                          {amenityPhotos[amenityPhotoIdx].label}
+                        </span>
+                      </div>
+
+                      <div className="pdos__thumbs" role="group" aria-label="Amenity views">
+                        {amenityPhotos.map((photo, idx) => (
+                          <button
+                            key={photo.label}
+                            type="button"
+                            className={`pdos__thumb ${
+                              amenityPhotoIdx === idx ? 'pdos__thumb--active' : ''
+                            }`}
+                            onClick={() => setAmenityPhotoIdx(idx)}
+                          >
+                            <img src={photo.src} alt="" />
+                            <span>{photo.label}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </>
+                )}
+
+                {activeTab === 'community' && (
+                  <>
+                    <div className="pdos__head">
+                      <span className="pdos__kicker">
+                        <span className="card-accent-dot" aria-hidden="true" />
+                        <span>04 · Neighborhood Fabric</span>
+                      </span>
+                      <h2 className="pdos__title">Community &amp; Grounds</h2>
+                      <p className="pdos__lead">
+                        Beyond private residences, {title} fosters lasting connection through
+                        shared club pavilions, botanical gardens, and walkable trails.
+                      </p>
+                    </div>
+
+                    <div className="pdos__media-frame">
+                      <img
+                        className="pdos__media-img"
+                        src={ASSETS.detailCommunity}
+                        alt="Community pavilion and lounge"
+                      />
+                      <span className="pdos__media-pill">Club Pavilion &amp; Botanical Lounge</span>
+                    </div>
+
+                    <div className="pdos__specs">
+                      {COMMUNITY_SPECS.map((item) => (
+                        <div key={item.id} className="pdos__spec-card">
+                          <span className="pdos__spec-icon">{item.icon}</span>
+                          <div className="pdos__spec-text">
+                            <h3 className="pdos__spec-title">{item.title}</h3>
+                            <p className="pdos__spec-desc">{item.desc}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </div>
+
+              {/* Architectural Takeaway Footer + Quick Next Chapter */}
+              <div className="pdos__footer">
+                <div className="pdos__takeaway">
+                  <span className="pdos__takeaway-label">
+                    <span className="card-accent-dot" aria-hidden="true" />
+                    <span>Colon Standard</span>
+                  </span>
+                  <p className="pdos__takeaway-text">
+                    {title} pairs architectural clarity with everyday livability — setting a modern
+                    benchmark for {selected.type.toLowerCase()} development.
+                  </p>
                 </div>
 
-                <h2 id="amenities" className="detail-article__h2">
-                  Amenities
-                </h2>
-                <p className="detail-article__p">
-                  Residents enjoy a curated suite of private wellness and entertainment amenities:
-                </p>
-                <ul className="detail-article__list">
-                  <li>
-                    Private screening room with acoustic architectural treatment and tiered seating.
-                  </li>
-                  <li>
-                    Heated indoor lap pool beneath a retractable glass atrium for year-round use.
-                  </li>
-                  <li>Private wellness and strength studio with dedicated training suites.</li>
-                  <li>
-                    Subterranean climate-controlled parking with direct private elevator access.
-                  </li>
-                  <li>24/7 perimeter access control and discreet concierge security.</li>
-                </ul>
-                <div className="detail-img-pair">
-                  <img
-                    className="detail-img-pair__flex"
-                    src={ASSETS.detailAmenity1}
-                    alt="Private residence screening room"
-                  />
-                  <img
-                    className="detail-img-pair__flex"
-                    src={ASSETS.detailAmenity2}
-                    alt="Plush cinema seating"
-                  />
-                </div>
-
-                <h2 className="detail-article__h2">Community</h2>
-                <p className="detail-article__p">
-                  Beyond private residences, {title} fosters neighborhood connection through shared
-                  club pavilions, native botanical gardens, and interconnected walking trails.
-                </p>
-                <img
-                  className="detail-img-wide-392"
-                  src={ASSETS.detailCommunity}
-                  alt="Community pavilion and lounge"
-                />
-
-                <h2 className="detail-article__h2">Conclusion</h2>
-                <p className="detail-article__p">
-                  {title} exemplifies Colon’s commitment to pairing architectural clarity with
-                  everyday livability — setting a modern benchmark for residential development.
-                </p>
+                <button
+                  type="button"
+                  className="pdos__next-btn"
+                  onClick={() => setActiveTab(nextTab.id)}
+                >
+                  <span>Next: {nextTab.label}</span>
+                  <span aria-hidden="true">→</span>
+                </button>
               </div>
             </div>
 
@@ -290,9 +740,7 @@ export const ProjectDetailsPage: React.FC<{ onNotify?: (msg: string) => void }> 
                 </div>
 
                 <Link to="/projects" className="btn-back">
-                  <span className="footer__icon-16" aria-hidden="true">
-                    <img className="svg-fit" src={ASSETS.arrowBack} alt="" />
-                  </span>
+                  <ArrowLeft size={16} strokeWidth={ICON_STROKE} aria-hidden="true" />
                   <span>Back to all Projects</span>
                 </Link>
               </div>

@@ -1,5 +1,7 @@
 import React from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
+import { ICON_STROKE } from '../components/Icons';
 import { BgElements } from '../components/BgElements';
 import { Navbar } from '../components/Navbar';
 import { CtaBanner } from '../components/CtaBanner';
@@ -209,9 +211,7 @@ export const BlogDetailsPage: React.FC<{ onNotify?: (msg: string) => void }> = (
                 </div>
 
                 <Link to="/blog" className="btn-back">
-                  <span className="footer__icon-16" aria-hidden="true">
-                    <img className="svg-fit" src={ASSETS.arrowBack} alt="" />
-                  </span>
+                  <ArrowLeft size={16} strokeWidth={ICON_STROKE} aria-hidden="true" />
                   <span>View all Articles</span>
                 </Link>
               </div>

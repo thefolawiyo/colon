@@ -1,5 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Search, MapPin, Building2, CircleDollarSign, ChevronDown } from 'lucide-react';
+import { ICON_STROKE } from '../components/Icons';
 import { BgElements } from '../components/BgElements';
 import { Navbar } from '../components/Navbar';
 import { CtaBanner } from '../components/CtaBanner';
@@ -148,19 +150,7 @@ export const ProjectsPage: React.FC<{ onNotify?: (msg: string) => void }> = ({ o
             {/* Docked Frosted Liquid Glass Search & Filter Bar */}
             <form className="projects-glass-bar glass-frost-dark" onSubmit={handleFindSubmit}>
               <div className="projects-glass-input-box">
-                <svg
-                  className="projects-glass-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <circle cx="11" cy="11" r="8" />
-                  <path d="m21 21-4.3-4.3" />
-                </svg>
+                <Search className="projects-glass-icon" size={17} strokeWidth={ICON_STROKE} aria-hidden="true" />
                 <input
                   type="text"
                   className="projects-glass-input"
@@ -172,19 +162,7 @@ export const ProjectsPage: React.FC<{ onNotify?: (msg: string) => void }> = ({ o
               </div>
 
               <label className="projects-glass-select-box">
-                <svg
-                  className="projects-glass-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                  <circle cx="12" cy="10" r="3" />
-                </svg>
+                <MapPin className="projects-glass-icon" size={17} strokeWidth={ICON_STROKE} aria-hidden="true" />
                 <select
                   className="projects-glass-select"
                   value={locationFilter}
@@ -197,35 +175,11 @@ export const ProjectsPage: React.FC<{ onNotify?: (msg: string) => void }> = ({ o
                   <option value="London, UK">United Kingdom (London)</option>
                   <option value="Toronto, Canada">Canada (Toronto)</option>
                 </select>
-                <svg
-                  className="projects-glass-chevron"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
+                <ChevronDown className="projects-glass-chevron" size={15} strokeWidth={ICON_STROKE} aria-hidden="true" />
               </label>
 
               <label className="projects-glass-select-box">
-                <svg
-                  className="projects-glass-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M3 21h18" />
-                  <path d="M5 21V7l8-4v18" />
-                  <path d="M19 21V11l-6-4" />
-                </svg>
+                <Building2 className="projects-glass-icon" size={17} strokeWidth={ICON_STROKE} aria-hidden="true" />
                 <select
                   className="projects-glass-select"
                   value={typeFilter}
@@ -238,35 +192,11 @@ export const ProjectsPage: React.FC<{ onNotify?: (msg: string) => void }> = ({ o
                   <option value="Mixed-Use">Mixed-Use</option>
                   <option value="Renovation">Renovation</option>
                 </select>
-                <svg
-                  className="projects-glass-chevron"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
+                <ChevronDown className="projects-glass-chevron" size={15} strokeWidth={ICON_STROKE} aria-hidden="true" />
               </label>
 
               <label className="projects-glass-select-box">
-                <svg
-                  className="projects-glass-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" />
-                  <path d="M12 18V6" />
-                </svg>
+                <CircleDollarSign className="projects-glass-icon" size={17} strokeWidth={ICON_STROKE} aria-hidden="true" />
                 <select
                   className="projects-glass-select"
                   value={costFilter}
@@ -279,18 +209,7 @@ export const ProjectsPage: React.FC<{ onNotify?: (msg: string) => void }> = ({ o
                   <option value="$2M - $5M">$2M - $5M</option>
                   <option value="$5M+">$5M+</option>
                 </select>
-                <svg
-                  className="projects-glass-chevron"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
+                <ChevronDown className="projects-glass-chevron" size={15} strokeWidth={ICON_STROKE} aria-hidden="true" />
               </label>
 
               <button type="submit" className="btn-orange">

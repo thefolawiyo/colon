@@ -1,7 +1,14 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Send } from 'lucide-react';
 import { ColonLogo } from './ColonLogo';
-import { ASSETS } from '../data/siteData';
+import {
+  ICON_STROKE,
+  FacebookIcon,
+  LinkedinIcon,
+  TwitterIcon,
+  YoutubeIcon,
+} from './Icons';
 
 interface FooterProps {
   onNotify?: (message: string) => void;
@@ -61,9 +68,7 @@ export const Footer: React.FC<FooterProps> = ({ onNotify }) => {
                 className="footer__email-submit"
                 aria-label="Subscribe with email"
               >
-                <span className="footer__icon-16">
-                  <img className="svg-fit" src={ASSETS.sendPlaneFooter} alt="" />
-                </span>
+                <Send size={16} strokeWidth={ICON_STROKE} aria-hidden="true" />
               </button>
             </form>
 
@@ -77,9 +82,7 @@ export const Footer: React.FC<FooterProps> = ({ onNotify }) => {
                 className="footer__social-btn"
                 aria-label="Facebook"
               >
-                <span className="footer__social-icon">
-                  <img className="svg-fit" src={ASSETS.socialFb} alt="" />
-                </span>
+                <FacebookIcon size={16} strokeWidth={ICON_STROKE} />
               </a>
               <span className="footer__social-sep" aria-hidden="true" />
               <a
@@ -91,9 +94,7 @@ export const Footer: React.FC<FooterProps> = ({ onNotify }) => {
                 className="footer__social-btn"
                 aria-label="LinkedIn"
               >
-                <span className="footer__social-icon">
-                  <img className="svg-fit" src={ASSETS.socialIn} alt="" />
-                </span>
+                <LinkedinIcon size={16} strokeWidth={ICON_STROKE} />
               </a>
               <span className="footer__social-sep" aria-hidden="true" />
               <a
@@ -105,9 +106,7 @@ export const Footer: React.FC<FooterProps> = ({ onNotify }) => {
                 className="footer__social-btn"
                 aria-label="Twitter"
               >
-                <span className="footer__social-icon">
-                  <img className="svg-fit" src={ASSETS.socialTw} alt="" />
-                </span>
+                <TwitterIcon size={16} strokeWidth={ICON_STROKE} />
               </a>
               <span className="footer__social-sep" aria-hidden="true" />
               <a
@@ -119,9 +118,7 @@ export const Footer: React.FC<FooterProps> = ({ onNotify }) => {
                 className="footer__social-btn"
                 aria-label="YouTube"
               >
-                <span className="footer__social-icon">
-                  <img className="svg-fit" src={ASSETS.socialYt} alt="" />
-                </span>
+                <YoutubeIcon size={16} strokeWidth={ICON_STROKE} />
               </a>
             </div>
           </div>

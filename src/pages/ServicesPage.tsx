@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { ICON_STROKE } from '../components/Icons';
 import { BgElements } from '../components/BgElements';
 import { Navbar } from '../components/Navbar';
 import { CtaBanner } from '../components/CtaBanner';
@@ -146,18 +148,7 @@ export const ServicesPage: React.FC<{ onNotify?: (msg: string) => void }> = ({ o
                     className="hero-glass-widget__orb"
                     aria-label="Start project inquiry"
                   >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M7 17 17 7" />
-                      <path d="M7 7h10v10" />
-                    </svg>
+                    <ArrowUpRight size={20} strokeWidth={ICON_STROKE} aria-hidden="true" />
                   </a>
                 </div>
 

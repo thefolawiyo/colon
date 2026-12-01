@@ -1,5 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import {
+  Building2,
+  ClipboardCheck,
+  Sun,
+  Star,
+  ArrowUpRight,
+  ArrowLeft,
+  ArrowRight,
+} from 'lucide-react';
+import { ICON_STROKE } from '../components/Icons';
 import { BgElements } from '../components/BgElements';
 import { Navbar } from '../components/Navbar';
 import { CtaBanner } from '../components/CtaBanner';
@@ -75,56 +85,28 @@ const WHY_PILLARS = [
     desc: 'Architecture, permitting, structural engineering, and construction handled directly under one roof — zero middleman handoffs.',
     cta: 'Explore our services',
     to: '/services',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M3 21h18" />
-        <path d="M5 21V7l8-4v18" />
-        <path d="M19 21V11l-6-4" />
-        <path d="M9 9v.01" />
-        <path d="M9 13v.01" />
-        <path d="M9 17v.01" />
-      </svg>
-    ),
+    icon: <Building2 size={22} strokeWidth={ICON_STROKE} aria-hidden="true" />,
   },
   {
     title: 'Fixed-Scope Transparency',
     desc: 'Real-time milestone tracking, itemized material schedules, and locked construction budgets before ground is broken.',
     cta: 'Request a project brief',
     to: '/contact',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <rect x="3" y="4" width="18" height="16" rx="3" />
-        <path d="m9 12 2 2 4-4" />
-      </svg>
-    ),
+    icon: <ClipboardCheck size={22} strokeWidth={ICON_STROKE} aria-hidden="true" />,
   },
   {
     title: 'Net-Zero Building Science',
     desc: 'Passive solar orientation, continuous thermal envelopes, and flush solar integration that cut energy demand by up to 40%.',
     cta: 'Read our journal',
     to: '/blog-details',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2v2" />
-        <path d="M12 20v2" />
-        <path d="m4.93 4.93 1.41 1.41" />
-        <path d="m17.66 17.66 1.41 1.41" />
-        <path d="M2 12h2" />
-        <path d="M20 12h2" />
-      </svg>
-    ),
+    icon: <Sun size={22} strokeWidth={ICON_STROKE} aria-hidden="true" />,
   },
   {
     title: '500+ Landmarks Delivered',
     desc: 'Nearly two decades crafting award-winning custom homes, mixed-use neighborhoods, and commercial headquarters.',
     cta: 'Meet our leadership',
     to: '/about',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-      </svg>
-    ),
+    icon: <Star size={22} strokeWidth={ICON_STROKE} aria-hidden="true" />,
   },
 ];
 
@@ -321,18 +303,7 @@ export const HomePage: React.FC<{ onNotify?: (msg: string) => void }> = ({ onNot
                     className="hero-glass-widget__orb"
                     aria-label={`View ${activeSpotlight.property.title}`}
                   >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M7 17 17 7" />
-                      <path d="M7 7h10v10" />
-                    </svg>
+                    <ArrowUpRight size={20} strokeWidth={ICON_STROKE} aria-hidden="true" />
                   </Link>
                 </div>
 
@@ -439,9 +410,7 @@ export const HomePage: React.FC<{ onNotify?: (msg: string) => void }> = ({ onNot
                     onClick={() => setProjectSlide((s) => (s === 0 ? 2 : s - 1))}
                     aria-label="Previous projects"
                   >
-                    <span className="slider-arrow-icon slider-arrow-icon--prev">
-                      <img className="svg-fit" src={ASSETS.arrowPrev} alt="" />
-                    </span>
+                    <ArrowLeft size={16} strokeWidth={ICON_STROKE} aria-hidden="true" />
                   </button>
                   <button
                     type="button"
@@ -449,9 +418,7 @@ export const HomePage: React.FC<{ onNotify?: (msg: string) => void }> = ({ onNot
                     onClick={() => setProjectSlide((s) => (s + 1) % 3)}
                     aria-label="Next projects"
                   >
-                    <span className="slider-arrow-icon">
-                      <img className="svg-fit" src={ASSETS.arrowNext} alt="" />
-                    </span>
+                    <ArrowRight size={16} strokeWidth={ICON_STROKE} aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -586,9 +553,7 @@ export const HomePage: React.FC<{ onNotify?: (msg: string) => void }> = ({ onNot
                     onClick={() => setNewsSlide((s) => (s === 0 ? 2 : s - 1))}
                     aria-label="Previous articles"
                   >
-                    <span className="slider-arrow-icon slider-arrow-icon--prev">
-                      <img className="svg-fit" src={ASSETS.arrowPrev} alt="" />
-                    </span>
+                    <ArrowLeft size={16} strokeWidth={ICON_STROKE} aria-hidden="true" />
                   </button>
                   <button
                     type="button"
@@ -596,9 +561,7 @@ export const HomePage: React.FC<{ onNotify?: (msg: string) => void }> = ({ onNot
                     onClick={() => setNewsSlide((s) => (s + 1) % 3)}
                     aria-label="Next articles"
                   >
-                    <span className="slider-arrow-icon">
-                      <img className="svg-fit" src={ASSETS.arrowNext} alt="" />
-                    </span>
+                    <ArrowRight size={16} strokeWidth={ICON_STROKE} aria-hidden="true" />
                   </button>
                 </div>
               </div>

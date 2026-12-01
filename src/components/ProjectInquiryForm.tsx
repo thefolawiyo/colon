@@ -1,6 +1,21 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import {
+  User,
+  ChevronDown,
+  Phone,
+  Mail,
+  CircleDollarSign,
+  MapPin,
+  Building2,
+  MessageSquare,
+  Send,
+  Check,
+  Link2,
+  Download,
+} from 'lucide-react';
 import { ASSETS } from '../data/siteData';
+import { ICON_STROKE, FacebookIcon, InstagramIcon, LinkedinIcon } from './Icons';
 import { useLiveReadingProgress } from './MotionPrimitives';
 
 interface ProjectInquiryFormProps {
@@ -51,9 +66,7 @@ export const ProjectInquiryForm: React.FC<ProjectInquiryFormProps> = ({
     >
       <div className="inquiry-row">
         <label className="inquiry-field">
-          <span className="footer__icon-20" aria-hidden="true">
-            <img className="svg-fit" src={ASSETS.userProfile} alt="" />
-          </span>
+          <User size={18} strokeWidth={ICON_STROKE} className="inquiry-field__icon" aria-hidden="true" />
           <input
             type="text"
             className="inquiry-input"
@@ -148,17 +161,11 @@ export const ProjectInquiryForm: React.FC<ProjectInquiryFormProps> = ({
                 />
               </span>
             </span>
-            <span className="footer__icon-20" aria-hidden="true">
-              <img className="svg-fit" src={ASSETS.chevronForm} alt="" />
-            </span>
+            <ChevronDown size={16} strokeWidth={ICON_STROKE} className="inquiry-field__icon" aria-hidden="true" />
           </div>
 
           <label className="inquiry-field">
-            <span className="footer__icon-20" aria-hidden="true">
-              <span style={{ position: 'absolute', inset: '0 16.35%' }}>
-                <img className="svg-fit" src={ASSETS.phoneIcon} alt="" />
-              </span>
-            </span>
+            <Phone size={18} strokeWidth={ICON_STROKE} className="inquiry-field__icon" aria-hidden="true" />
             <input
               type="tel"
               className="inquiry-input"
@@ -170,11 +177,7 @@ export const ProjectInquiryForm: React.FC<ProjectInquiryFormProps> = ({
         </div>
 
         <label className="inquiry-field">
-          <span className="footer__icon-20" aria-hidden="true">
-            <span className="footer__icon-mail-inner">
-              <img className="svg-fit" src={ASSETS.mailIcon} alt="" />
-            </span>
-          </span>
+          <Mail size={18} strokeWidth={ICON_STROKE} className="inquiry-field__icon" aria-hidden="true" />
           <input
             type="email"
             className="inquiry-input"
@@ -187,9 +190,7 @@ export const ProjectInquiryForm: React.FC<ProjectInquiryFormProps> = ({
 
       <div className="inquiry-row">
         <label className="inquiry-field">
-          <span className="footer__icon-20" aria-hidden="true">
-            <img className="svg-fit" src={ASSETS.billBudget} alt="" />
-          </span>
+          <CircleDollarSign size={18} strokeWidth={ICON_STROKE} className="inquiry-field__icon" aria-hidden="true" />
           <select
             className={`inquiry-select ${budget ? 'has-value' : ''}`}
             value={budget}
@@ -202,18 +203,12 @@ export const ProjectInquiryForm: React.FC<ProjectInquiryFormProps> = ({
             <option value="$1M - $5M">$1M - $5M</option>
             <option value="$5M+">$5M+</option>
           </select>
-          <span className="footer__icon-20" aria-hidden="true">
-            <img className="svg-fit" src={ASSETS.chevronForm} alt="" />
-          </span>
+          <ChevronDown size={16} strokeWidth={ICON_STROKE} className="inquiry-field__icon" aria-hidden="true" />
         </label>
 
         {showLocationSelect && (
           <label className="inquiry-field">
-            <span className="footer__icon-20" aria-hidden="true">
-              <span style={{ position: 'absolute', inset: '0.32% 13.68%' }}>
-                <img className="svg-fit" src={ASSETS.flagLocationForm} alt="" />
-              </span>
-            </span>
+            <MapPin size={18} strokeWidth={ICON_STROKE} className="inquiry-field__icon" aria-hidden="true" />
             <select
               className={`inquiry-select ${location ? 'has-value' : ''}`}
               value={location}
@@ -227,16 +222,12 @@ export const ProjectInquiryForm: React.FC<ProjectInquiryFormProps> = ({
               <option value="Toronto, Canada">Toronto, Canada</option>
               <option value="Other Global Region">Other Global Region</option>
             </select>
-            <span className="footer__icon-20" aria-hidden="true">
-              <img className="svg-fit" src={ASSETS.chevronForm} alt="" />
-            </span>
+            <ChevronDown size={16} strokeWidth={ICON_STROKE} className="inquiry-field__icon" aria-hidden="true" />
           </label>
         )}
 
         <label className="inquiry-field">
-          <span className="footer__icon-20" aria-hidden="true">
-            <img className="svg-fit" src={ASSETS.officeBuilding} alt="" />
-          </span>
+          <Building2 size={18} strokeWidth={ICON_STROKE} className="inquiry-field__icon" aria-hidden="true" />
           <select
             className={`inquiry-select ${service ? 'has-value' : ''}`}
             value={service}
@@ -250,16 +241,12 @@ export const ProjectInquiryForm: React.FC<ProjectInquiryFormProps> = ({
             <option value="Development Services">Development Services</option>
             <option value="Renovations">Renovations</option>
           </select>
-          <span className="footer__icon-20" aria-hidden="true">
-            <img className="svg-fit" src={ASSETS.chevronForm} alt="" />
-          </span>
+          <ChevronDown size={16} strokeWidth={ICON_STROKE} className="inquiry-field__icon" aria-hidden="true" />
         </label>
       </div>
 
       <label className="inquiry-field inquiry-textarea-wrap">
-        <span className="footer__icon-20" aria-hidden="true">
-          <img className="svg-fit" src={ASSETS.chatMessage} alt="" />
-        </span>
+        <MessageSquare size={18} strokeWidth={ICON_STROKE} className="inquiry-field__icon" aria-hidden="true" />
         <textarea
           className="inquiry-textarea"
           placeholder="Tell us about your site, timeline, and architectural goals..."
@@ -285,7 +272,7 @@ export const ProjectInquiryForm: React.FC<ProjectInquiryFormProps> = ({
           <span
             className={`inquiry-checkbox-box ${agreed ? 'inquiry-checkbox-box--checked' : ''}`}
           >
-            {agreed ? '✓' : ''}
+            {agreed ? <Check size={13} strokeWidth={2.25} aria-hidden="true" /> : null}
           </span>
           <span className="inquiry-checkbox-text" onClick={(e) => e.stopPropagation()}>
             <span onClick={() => setAgreed((prev) => !prev)}>I agree with </span>
@@ -297,9 +284,7 @@ export const ProjectInquiryForm: React.FC<ProjectInquiryFormProps> = ({
 
         <button type="submit" className="inquiry-send-btn">
           <span>Send Message</span>
-          <span className="footer__icon-16" aria-hidden="true">
-            <img className="svg-fit" src={ASSETS.sendPlaneIcon} alt="" />
-          </span>
+          <Send size={15} strokeWidth={ICON_STROKE} aria-hidden="true" />
         </button>
       </div>
     </form>
@@ -355,9 +340,7 @@ export const DetailSidebar: React.FC<{
             onClick={handleCopy}
             aria-label="Copy link"
           >
-            <span style={{ position: 'absolute', inset: '1.79%' }}>
-              <img className="svg-fit" src={ASSETS.shareLink} alt="" />
-            </span>
+            <Link2 size={16} strokeWidth={ICON_STROKE} aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -365,7 +348,7 @@ export const DetailSidebar: React.FC<{
             onClick={() => onNotify?.('Brochure prepared for download.')}
             aria-label="Download summary"
           >
-            <img className="svg-fit" src={ASSETS.shareTray} alt="" />
+            <Download size={16} strokeWidth={ICON_STROKE} aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -373,7 +356,7 @@ export const DetailSidebar: React.FC<{
             onClick={() => onNotify?.('Shared on Facebook.')}
             aria-label="Share on Facebook"
           >
-            <img className="svg-fit" src={ASSETS.shareFb} alt="" />
+            <FacebookIcon size={16} strokeWidth={ICON_STROKE} />
           </button>
           <button
             type="button"
@@ -381,9 +364,7 @@ export const DetailSidebar: React.FC<{
             onClick={() => onNotify?.('Shared on Instagram.')}
             aria-label="Share on Instagram"
           >
-            <span style={{ position: 'absolute', inset: '1%' }}>
-              <img className="svg-fit" src={ASSETS.shareIg} alt="" />
-            </span>
+            <InstagramIcon size={16} strokeWidth={ICON_STROKE} />
           </button>
           <button
             type="button"
@@ -391,9 +372,7 @@ export const DetailSidebar: React.FC<{
             onClick={() => onNotify?.('Shared on LinkedIn.')}
             aria-label="Share on LinkedIn"
           >
-            <span style={{ position: 'absolute', inset: '0 3.78%' }}>
-              <img className="svg-fit" src={ASSETS.shareIn} alt="" />
-            </span>
+            <LinkedinIcon size={16} strokeWidth={ICON_STROKE} />
           </button>
         </div>
       </div>

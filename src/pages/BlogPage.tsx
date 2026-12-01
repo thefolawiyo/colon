@@ -1,5 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ICON_STROKE } from '../components/Icons';
 import { BgElements } from '../components/BgElements';
 import { Navbar } from '../components/Navbar';
 import { CtaBanner } from '../components/CtaBanner';
@@ -122,7 +124,7 @@ export const BlogPage: React.FC<{ onNotify?: (msg: string) => void }> = ({ onNot
                     onClick={() => setHeroSlide((s) => (s === 0 ? 2 : s - 1))}
                     aria-label="Previous featured posts"
                   >
-                    ←
+                    <ArrowLeft size={16} strokeWidth={ICON_STROKE} aria-hidden="true" />
                   </button>
                   <button
                     type="button"
@@ -130,7 +132,7 @@ export const BlogPage: React.FC<{ onNotify?: (msg: string) => void }> = ({ onNot
                     onClick={() => setHeroSlide((s) => (s + 1) % 3)}
                     aria-label="Next featured posts"
                   >
-                    →
+                    <ArrowRight size={16} strokeWidth={ICON_STROKE} aria-hidden="true" />
                   </button>
                 </div>
               </div>

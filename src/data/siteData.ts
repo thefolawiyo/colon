@@ -322,6 +322,11 @@ export interface TestimonialItem {
   author: string;
   role: string;
   image: string;
+  project?: string;
+  projectSlug?: string;
+  location?: string;
+  highlight?: string;
+  year?: string;
   mutedRole?: boolean;
 }
 
@@ -330,28 +335,48 @@ export const TESTIMONIALS: TestimonialItem[] = [
     id: 't1',
     quote: `"Building our family’s forever estate with Colon felt effortless from day one. Their architects listened deeply to how we gather, host, and live — delivering craftsmanship that exceeded every expectation."`,
     author: 'Darius J. Carter',
-    role: 'Estate Homeowner & Managing Partner · Atlanta, GA, USA',
+    role: 'Estate Homeowner & Managing Partner',
+    location: 'Atlanta, GA, USA',
+    project: 'The Grand Estate',
+    projectSlug: 'the-grand-estate',
+    highlight: 'Turnkey Custom Estate',
+    year: '2025',
     image: ASSETS.clientDarius,
   },
   {
     id: 't2',
     quote: `"Partnering with Colon’s Ikoyi and San Francisco teams gave us world-class structural engineering and seamless accountability on the ground in Lagos. Every milestone landed ahead of schedule."`,
     author: 'Chidi Nwachukwu',
-    role: 'Founder, Meridian Holdings · Ikoyi, Lagos, Nigeria',
+    role: 'Founder, Meridian Holdings',
+    location: 'Ikoyi, Lagos, Nigeria',
+    project: 'The Village',
+    projectSlug: 'the-village',
+    highlight: 'Delivered 3 Weeks Early',
+    year: '2026',
     image: ASSETS.clientChidi,
   },
   {
     id: 't3',
     quote: `"From initial architectural feasibility to final turnkey handover in West London, Colon balanced heritage Portland stone detailing with net-zero modern performance flawlessly."`,
     author: 'Nia Campbell-Wright',
-    role: 'Principal, Kensington Estates · London, UK',
+    role: 'Principal, Kensington Estates',
+    location: 'Kensington, London, UK',
+    project: 'The Village West',
+    projectSlug: 'the-village-west',
+    highlight: 'Net-Zero Heritage Build',
+    year: '2025',
     image: ASSETS.clientNia,
   },
   {
     id: 't4',
     quote: `"Colon brings rare transparency to luxury real estate development. Whether investing in Toronto or stateside, their budget discipline and architectural polish make them our first call."`,
     author: 'Devon T. Clarke',
-    role: 'Managing Partner, Clarke Ventures · Toronto, Canada',
+    role: 'Managing Partner, Clarke Ventures',
+    location: 'Yorkville, Toronto, Canada',
+    project: 'The Skyline Tower',
+    projectSlug: 'the-skyline',
+    highlight: 'Full-Floor Sky Residence',
+    year: '2026',
     image: ASSETS.clientDevon,
   },
 ];
